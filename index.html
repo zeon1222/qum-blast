@@ -13,10 +13,19 @@
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
       --bg-deep: #070b12;
+      --bg-radial-top: #131e30;
       --bg-surface: rgba(18, 26, 39, 0.76);
       --bg-surface-strong: rgba(21, 31, 47, 0.92);
+      --bg-panel-top: rgba(27, 38, 56, 0.82);
+      --bg-panel-bot: rgba(16, 23, 35, 0.88);
+      --bg-dialog-top: rgba(26, 37, 55, 0.96);
+      --bg-dialog-bot: rgba(13, 19, 30, 0.98);
       --bg-card: rgba(11, 16, 26, 0.62);
       --bg-board: #090e17;
+      --orb-1-color: #12c2e9;
+      --orb-2-color: #ffb81c;
+      --orb-3-color: #ff4757;
+      --board-rim-tint: rgba(18, 194, 233, 0.06);
       --glass-border: rgba(255, 255, 255, 0.11);
       --glass-border-strong: rgba(255, 255, 255, 0.2);
       --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -36,6 +45,57 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    :where([data-theme="desert_sun"]) {
+      --bg-deep: #120c07;
+      --bg-radial-top: #2c1c0e;
+      --bg-panel-top: rgba(52, 34, 20, 0.84);
+      --bg-panel-bot: rgba(28, 18, 11, 0.90);
+      --bg-dialog-top: rgba(48, 31, 18, 0.96);
+      --bg-dialog-bot: rgba(23, 15, 9, 0.98);
+      --bg-board: #130d08;
+      --orb-1-color: #ff9f1c;
+      --orb-2-color: #ff5e3a;
+      --orb-3-color: #ffd166;
+      --board-rim-tint: rgba(255, 184, 28, 0.10);
+      --glass-border: rgba(255, 208, 140, 0.15);
+      --glass-border-strong: rgba(255, 208, 140, 0.28);
+      --text-secondary: #cbb296;
+    }
+
+    :where([data-theme="ice_crystal"]) {
+      --bg-deep: #051019;
+      --bg-radial-top: #0e2a3f;
+      --bg-panel-top: rgba(18, 45, 68, 0.82);
+      --bg-panel-bot: rgba(10, 26, 42, 0.89);
+      --bg-dialog-top: rgba(17, 43, 64, 0.96);
+      --bg-dialog-bot: rgba(8, 22, 36, 0.98);
+      --bg-board: #071421;
+      --orb-1-color: #38ef7d;
+      --orb-2-color: #00d2ff;
+      --orb-3-color: #7f7fd5;
+      --board-rim-tint: rgba(0, 210, 255, 0.12);
+      --glass-border: rgba(145, 228, 255, 0.16);
+      --glass-border-strong: rgba(145, 228, 255, 0.30);
+      --text-secondary: #9ac3dc;
+    }
+
+    :where([data-theme="volcano_ember"]) {
+      --bg-deep: #120609;
+      --bg-radial-top: #2d0f17;
+      --bg-panel-top: rgba(52, 20, 29, 0.84);
+      --bg-panel-bot: rgba(27, 10, 16, 0.90);
+      --bg-dialog-top: rgba(48, 18, 26, 0.96);
+      --bg-dialog-bot: rgba(22, 8, 13, 0.98);
+      --bg-board: #14070b;
+      --orb-1-color: #ff385c;
+      --orb-2-color: #ff922b;
+      --orb-3-color: #c44dff;
+      --board-rim-tint: rgba(255, 71, 87, 0.12);
+      --glass-border: rgba(255, 145, 160, 0.15);
+      --glass-border-strong: rgba(255, 145, 160, 0.28);
+      --text-secondary: #c79ca6;
     }
 
     *, *::before, *::after {
@@ -66,7 +126,8 @@
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
-      background: radial-gradient(circle at 50% 15%, #131e30 0%, #070b12 75%);
+      background: radial-gradient(circle at 50% 15%, var(--bg-radial-top) 0%, var(--bg-deep) 75%);
+      transition: background 320ms ease;
     }
 
     .ambient-orb {
@@ -82,7 +143,7 @@
       height: 260px;
       top: -60px;
       left: -50px;
-      background: radial-gradient(circle, #12c2e9 0%, transparent 70%);
+      background: radial-gradient(circle, var(--orb-1-color) 0%, transparent 70%);
       animation: orbFloat1 16s ease-in-out infinite alternate;
     }
 
@@ -91,7 +152,7 @@
       height: 280px;
       bottom: -70px;
       right: -60px;
-      background: radial-gradient(circle, #ffb81c 0%, transparent 70%);
+      background: radial-gradient(circle, var(--orb-2-color) 0%, transparent 70%);
       animation: orbFloat2 19s ease-in-out infinite alternate;
     }
 
@@ -100,7 +161,7 @@
       height: 220px;
       top: 38%;
       left: 55%;
-      background: radial-gradient(circle, #ff4757 0%, transparent 70%);
+      background: radial-gradient(circle, var(--orb-3-color) 0%, transparent 70%);
       opacity: 0.14;
       animation: orbFloat3 21s ease-in-out infinite alternate;
     }
@@ -180,7 +241,7 @@
 
     /* Shared Glassmorphism Container */
     .glass-panel {
-      background: linear-gradient(180deg, rgba(27, 38, 56, 0.82) 0%, rgba(16, 23, 35, 0.88) 100%);
+      background: linear-gradient(180deg, var(--bg-panel-top) 0%, var(--bg-panel-bot) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
@@ -213,7 +274,9 @@
     ===================================================================== */
     #menu-screen {
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .menu-profile-bar {
@@ -769,7 +832,7 @@
       inset: 0;
       border-radius: 17px;
       pointer-events: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 22px rgba(18, 194, 233, 0.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 22px var(--board-rim-tint);
     }
 
     .board-frame.danger-alert {
@@ -778,6 +841,31 @@
         0 18px 44px rgba(0, 0, 0, 0.65),
         0 0 26px rgba(255, 46, 76, 0.32),
         inset 0 0 24px rgba(255, 46, 76, 0.18);
+    }
+
+    .board-frame.fever-active {
+      border-color: rgba(255, 198, 46, 0.92);
+      animation: feverFramePulse 920ms ease-in-out infinite alternate;
+    }
+
+    @keyframes feverFramePulse {
+      0% {
+        box-shadow:
+          0 18px 44px rgba(0, 0, 0, 0.65),
+          0 0 20px rgba(255, 184, 28, 0.38),
+          inset 0 0 20px rgba(255, 184, 28, 0.16);
+      }
+      100% {
+        box-shadow:
+          0 18px 44px rgba(0, 0, 0, 0.65),
+          0 0 34px rgba(255, 212, 71, 0.72),
+          inset 0 0 30px rgba(255, 184, 28, 0.30);
+      }
+    }
+
+    body.fx-low .board-frame.fever-active {
+      animation: none !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 184, 28, 0.45);
     }
 
     #board-canvas {
@@ -925,9 +1013,10 @@
        NATIVE MODAL DIALOGS (Pause, Profile, Leaderboard, Settings, GameOver)
     ===================================================================== */
     dialog {
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+      border: 1px solid var(--glass-border-strong);
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(26, 37, 55, 0.96) 0%, rgba(13, 19, 30, 0.98) 100%);
+      background: linear-gradient(180deg, var(--bg-dialog-top) 0%, var(--bg-dialog-bot) 100%);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       color: var(--text-primary);
@@ -1589,6 +1678,536 @@
       white-space: nowrap;
       border: 0;
     }
+
+    /* =====================================================================
+       DAILY QUESTS, STREAK BADGE, FEVER MODE, SHOCKWAVE & THEMES
+    ===================================================================== */
+    .profile-chip-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 138, 0, 0.22), rgba(255, 71, 87, 0.22));
+      border: 1px solid rgba(255, 168, 38, 0.48);
+      color: #ffd166;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(255, 138, 0, 0.16);
+    }
+
+    .daily-quests-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: 18px;
+    }
+
+    .daily-quests-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .daily-quests-title {
+      font-size: 0.67rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      color: var(--text-secondary);
+    }
+
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 11px;
+      background: rgba(7, 11, 18, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .quest-row.is-done {
+      background: rgba(46, 213, 115, 0.11);
+      border-color: rgba(46, 213, 115, 0.38);
+    }
+
+    .quest-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-inline-size: 0;
+      flex: 1;
+    }
+
+    .quest-check {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 200ms ease, border-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quest-check svg {
+      width: 13px;
+      height: 13px;
+      stroke: #052211;
+      fill: none;
+      stroke-width: 3.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 20;
+      stroke-dashoffset: 20;
+    }
+
+    .quest-row.is-done .quest-check {
+      background: var(--accent-emerald);
+      border-color: #7ef5ad;
+      box-shadow: 0 0 10px rgba(46, 213, 115, 0.42);
+      animation: questCheckPop 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quest-row.is-done .quest-check svg {
+      animation: questStrokeDraw 320ms 70ms ease forwards;
+    }
+
+    @keyframes questCheckPop {
+      0% { transform: scale(0.68); }
+      65% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes questStrokeDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .quest-title-text {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quest-row.is-done .quest-title-text {
+      color: #b7f9d0;
+    }
+
+    .quest-prog-tag {
+      font-size: 0.67rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .quest-row.is-done .quest-prog-tag {
+      color: var(--accent-emerald);
+    }
+
+    /* Fever Mode Thin Glowing Bar Above Board */
+    .fever-strip {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 4px;
+    }
+
+    .fever-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .fever-label {
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 180ms ease;
+    }
+
+    .fever-status {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      transition: color 180ms ease;
+    }
+
+    .fever-strip.fever-active .fever-label,
+    .fever-strip.fever-active .fever-status {
+      color: var(--accent-gold);
+      text-shadow: 0 0 10px rgba(255, 184, 28, 0.55);
+    }
+
+    /* Native <progress> custom styling (per Modern Web Guidance) */
+    progress.fever-progress {
+      --fever-radius: 999px;
+      --fever-track: rgba(255, 255, 255, 0.11);
+      --fever-fill: linear-gradient(90deg, #12c2e9 0%, #ffb81c 62%, #ff6b35 100%);
+      -webkit-appearance: none;
+      appearance: none;
+      border: 0 solid;
+      overflow: clip;
+      inline-size: 100%;
+      block-size: 6px;
+      display: block;
+      border-radius: var(--fever-radius);
+      background: var(--fever-track);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+      transition: box-shadow 200ms ease;
+    }
+
+    .fever-strip.fever-active progress.fever-progress {
+      --fever-fill: linear-gradient(90deg, #ffe066 0%, #ffb81c 50%, #ff7b00 100%);
+      box-shadow: 0 0 14px rgba(255, 184, 28, 0.65), inset 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    progress.fever-progress::-webkit-progress-bar {
+      background: transparent;
+    }
+
+    progress.fever-progress::-webkit-progress-value {
+      background: var(--fever-fill);
+      border-radius: var(--fever-radius);
+      transition: inline-size 220ms ease;
+    }
+
+    progress.fever-progress::-moz-progress-bar {
+      background: var(--fever-fill);
+      border-radius: var(--fever-radius);
+      transition: inline-size 220ms ease;
+    }
+
+    /* Earned Shockwave ("Şok Dalğası") HUD Button */
+    .shockwave-btn {
+      position: relative;
+    }
+
+    .shockwave-btn:disabled {
+      opacity: 0.42;
+      color: var(--text-muted);
+      background: rgba(15, 22, 34, 0.65);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .shockwave-btn.is-ready {
+      border-color: rgba(18, 194, 233, 0.85);
+      background: linear-gradient(145deg, rgba(18, 194, 233, 0.28), rgba(255, 184, 28, 0.22));
+      color: #8bf0ff;
+      animation: shockwavePulse 1.15s ease-in-out infinite alternate;
+    }
+
+    @keyframes shockwavePulse {
+      0% { box-shadow: 0 0 8px rgba(18, 194, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+      100% { box-shadow: 0 0 18px rgba(18, 194, 233, 0.78), 0 0 8px rgba(255, 184, 28, 0.42); }
+    }
+
+    .sw-charge-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: #161003;
+      font-size: 0.58rem;
+      font-weight: 950;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .shockwave-btn.is-ready .sw-charge-dot {
+      display: inline-flex;
+    }
+
+    /* Unlockable Visual Themes Grid in Profile */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .theme-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 9px 10px;
+      min-height: 66px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+      background: rgba(8, 12, 20, 0.58);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 110ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .theme-card:active:not(.is-locked) {
+      transform: scale(0.96);
+    }
+
+    .theme-card[aria-checked="true"] {
+      border-color: var(--accent-gold);
+      background: rgba(255, 184, 28, 0.14);
+      box-shadow: 0 0 14px rgba(255, 184, 28, 0.18);
+    }
+
+    .theme-card.is-locked {
+      opacity: 0.62;
+      cursor: not-allowed;
+    }
+
+    .theme-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .theme-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .theme-swatches span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .theme-status-pill {
+      font-size: 0.58rem;
+      font-weight: 900;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-secondary);
+    }
+
+    .theme-card[aria-checked="true"] .theme-status-pill {
+      background: var(--accent-gold);
+      color: #161003;
+    }
+
+    .theme-name {
+      font-size: 0.8rem;
+      font-weight: 850;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .theme-req {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    /* Near-Miss Game Over Hook Banner, Confetti & Pulsing Instant Retry */
+    .go-confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .go-hook-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(255, 184, 28, 0.14), rgba(18, 194, 233, 0.12));
+      border: 1px solid rgba(255, 184, 28, 0.42);
+      color: #ffe39e;
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .go-hook-box.is-record {
+      background: linear-gradient(135deg, rgba(255, 184, 28, 0.25), rgba(46, 213, 115, 0.18));
+      border-color: rgba(255, 208, 70, 0.78);
+      color: #fff3c4;
+    }
+
+    .pulse-retry-btn {
+      min-height: 52px;
+      font-size: 1.04rem;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      animation: retryBtnPulse 1.1s ease-in-out infinite alternate;
+    }
+
+    .pulse-retry-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes retryBtnPulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 6px 18px rgba(255, 184, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      100% {
+        transform: scale(1.022);
+        box-shadow: 0 10px 28px rgba(255, 196, 46, 0.56), 0 0 14px rgba(255, 184, 28, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+    }
+
+    body.fx-low .pulse-retry-btn,
+    body.fx-low .shockwave-btn.is-ready {
+      animation: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-retry-btn,
+      .shockwave-btn.is-ready,
+      .board-frame.fever-active {
+        animation: none !important;
+      }
+    }
+
+    /* Compact mobile scaling for 360x640 viewports so Main Menu & HUD fit cleanly */
+    @media (max-height: 700px) {
+      .screen-view {
+        padding-top: max(7px, var(--safe-top));
+        padding-bottom: max(8px, var(--safe-bottom));
+      }
+      #menu-screen {
+        gap: 6px;
+      }
+      .menu-profile-bar {
+        padding: 6px 10px;
+      }
+      .avatar-badge {
+        width: 34px;
+        height: 34px;
+      }
+      .menu-hero {
+        gap: 4px;
+        padding: 2px 4px;
+      }
+      .hero-emblem {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        padding: 8px;
+        gap: 3px;
+      }
+      .hero-title {
+        font-size: 1.72rem;
+        margin-top: 2px;
+      }
+      .hero-subtitle {
+        font-size: 0.68rem;
+      }
+      .mode-section {
+        padding: 8px 10px;
+        gap: 5px;
+      }
+      .mode-card {
+        min-height: 62px;
+        padding: 8px 10px;
+      }
+      .mode-desc {
+        font-size: 0.66rem;
+        line-height: 1.22;
+      }
+      .daily-quests-panel {
+        padding: 7px 10px;
+        gap: 4px;
+      }
+      .quest-row {
+        padding: 4px 7px;
+      }
+      .play-cta-btn {
+        min-height: 48px;
+        font-size: 1.05rem;
+      }
+      .menu-nav-btn {
+        min-height: 50px;
+        padding: 5px 4px;
+        gap: 3px;
+        font-size: 0.72rem;
+      }
+      .menu-nav-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+      #game-screen {
+        gap: 5px;
+      }
+      .hud-bar {
+        padding: 6px 9px 7px;
+        gap: 5px;
+      }
+      .tray-slot {
+        height: clamp(72px, 12dvh, 96px);
+        min-height: 70px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .level-progress-track {
+        width: 30px;
+      }
+      .brand-title {
+        font-size: 0.88rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1687,6 +2306,15 @@
       </div>
     </div>
 
+    <!-- Daily Quests & Consecutive Day Streak -->
+    <section class="daily-quests-panel glass-panel" aria-label="Günlük tapşırıqlar və seriya">
+      <div class="daily-quests-head">
+        <span class="daily-quests-title">GÜNLÜK TAPŞIRIQLAR</span>
+        <span class="streak-badge" id="menu-streak-badge" aria-label="Günlük oyun seriyası">🔥 0 gün</span>
+      </div>
+      <ul class="quest-list" id="daily-quests-list"></ul>
+    </section>
+
     <!-- Big PLAY CTA -->
     <button type="button" class="play-cta-btn" id="start-play-btn">
       <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -1749,6 +2377,12 @@
         </div>
 
         <div class="hud-actions">
+          <button type="button" class="icon-btn shockwave-btn" id="shockwave-btn" aria-label="Şok Dalğası (x3 kombo ilə dolur)" title="Şok Dalğası" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"></polygon>
+            </svg>
+            <span class="sw-charge-dot" aria-hidden="true">1</span>
+          </button>
           <button type="button" class="icon-btn" id="sound-btn" aria-label="Səsi aç və ya bağla" aria-pressed="true" title="Səs">
             <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1781,6 +2415,15 @@
         </div>
       </div>
     </header>
+
+    <!-- Fever Mode ("QIZĞIN REJİM") Thin Glowing Energy Bar -->
+    <div class="fever-strip" id="fever-strip">
+      <div class="fever-meta">
+        <span class="fever-label" id="fever-label">QIZĞIN REJİM</span>
+        <span class="fever-status" id="fever-status">0%</span>
+      </div>
+      <progress class="fever-progress" id="fever-progress" max="100" value="0" aria-labelledby="fever-label"></progress>
+    </div>
 
     <!-- Main Sand Board -->
     <section class="board-stage" id="board-stage" aria-label="Oyun taxtası">
@@ -1884,6 +2527,11 @@
       <div class="field-group">
         <span class="field-label" id="avatar-group-lbl">AVATAR SEÇİMİ</span>
         <div class="avatar-grid" id="avatar-grid" role="radiogroup" aria-labelledby="avatar-group-lbl"></div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label" id="theme-group-lbl">VİZUAL MÖVZULAR</span>
+        <div class="theme-grid" id="theme-grid" role="radiogroup" aria-labelledby="theme-group-lbl"></div>
       </div>
 
       <div class="field-group">
@@ -2001,7 +2649,7 @@
     </div>
     <div class="dialog-body">
       <p class="go-reason" style="text-align:left; line-height:1.45;">
-        Bütün rekordlar, statistikalar, oyun tarixçəsi və profil məlumatları silinəcək. Bu əməliyyat geri qaytarıla bilməz.
+        Bütün rekordlar, statistikalar, oyun tarixçəsi, günlük tapşırıqlar, seriya və mövzu seçimləri silinəcək. Bu əməliyyat geri qaytarıla bilməz.
       </p>
       <div class="btn-stack">
         <button type="button" class="secondary-btn" id="cancel-reset-btn" autofocus>Ləğv et</button>
@@ -2012,12 +2660,16 @@
 
   <!-- GAME OVER DIALOG -->
   <dialog id="gameover-dialog" aria-labelledby="gameover-title" closedby="none">
+    <canvas class="go-confetti-canvas" id="go-confetti-canvas" aria-hidden="true"></canvas>
     <div class="dialog-header">
       <h2 class="dialog-title" id="gameover-title">OYUN BİTDİ</h2>
     </div>
     <div class="dialog-body go-center">
       <span class="go-badge" id="go-new-record">YENİ REKORD!</span>
-      <p class="go-reason" id="gameover-reason">Qum təhlükə xəttini keçdi!</p>
+      <p class="go-reason" id="gameover-reason">Qum təhlükə lazerini keçdi!</p>
+      <div class="go-hook-box" id="go-hook-box" role="status">
+        <span id="go-hook-text"></span>
+      </div>
       <div class="go-scores">
         <div class="go-score-card">
           <span class="lbl">YEKUN XAL</span>
@@ -2033,7 +2685,13 @@
         </div>
       </div>
       <div class="btn-stack">
-        <button type="button" class="primary-btn" id="play-again-btn" autofocus>YENİDƏN OYNA</button>
+        <button type="button" class="primary-btn pulse-retry-btn" id="play-again-btn" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          TƏKRAR OYNA
+        </button>
         <button type="button" class="secondary-btn" id="go-leaderboard-btn">LİDERLƏR CƏRGƏSİ</button>
         <button type="button" class="secondary-btn" id="go-menu-btn">ANA MENYU</button>
       </div>
@@ -2204,19 +2862,155 @@
       }
 
       var LOCAL_RIVALS = [
-        { name: 'Elvin_Baku', score: 64800, avatarId: 0 },
-        { name: 'Aysel_Qum',  score: 48200, avatarId: 4 },
-        { name: 'Tural_X',    score: 35600, avatarId: 6 },
-        { name: 'Nigar_99',   score: 24900, avatarId: 1 },
-        { name: 'Rəşad_Pro',  score: 16400, avatarId: 7 },
-        { name: 'Ləman_Az',   score: 11200, avatarId: 2 },
-        { name: 'Orxan_77',   score: 7400,  avatarId: 3 },
-        { name: 'Günay_S',    score: 4600,  avatarId: 5 },
-        { name: 'Murad_K',    score: 2300,  avatarId: 1 },
-        { name: 'Zəhra_M',    score: 950,   avatarId: 2 }
+        { name: 'Elvin_Baku', acc: 'Elvin_Baku-nu', score: 64800, avatarId: 0 },
+        { name: 'Aysel_Qum',  acc: 'Aysel_Qum-u',   score: 48200, avatarId: 4 },
+        { name: 'Tural_X',    acc: 'Tural_X-i',     score: 35600, avatarId: 6 },
+        { name: 'Nigar_99',   acc: 'Nigar_99-u',    score: 24900, avatarId: 1 },
+        { name: 'Rəşad_Pro',  acc: 'Rəşad_Pro-nu',  score: 16400, avatarId: 7 },
+        { name: 'Ləman_Az',   acc: 'Ləman_Az-ı',    score: 11200, avatarId: 2 },
+        { name: 'Orxan_77',   acc: 'Orxan_77-ni',   score: 7400,  avatarId: 3 },
+        { name: 'Günay_S',    acc: 'Günay_S-i',     score: 4600,  avatarId: 5 },
+        { name: 'Murad_K',    acc: 'Murad_K-nı',    score: 2300,  avatarId: 1 },
+        { name: 'Zəhra_M',    acc: 'Zəhra_M-i',     score: 950,   avatarId: 2 }
       ];
 
+      /* =====================================================================
+         2B. UNLOCKABLE VISUAL THEMES, DAILY QUESTS & STREAK HELPERS
+      ===================================================================== */
+      var THEME_DEFS = [
+        {
+          id: 'night_neon',
+          name: 'Gecə Neonu',
+          swatches: ['#0c1320', '#12c2e9', '#ffb81c'],
+          boardGrad: ['#0c1320', '#090f19', '#070b13'],
+          themeColor: '#070b12',
+          reqText: 'Standart mövzu',
+          isUnlocked: function () { return true; }
+        },
+        {
+          id: 'desert_sun',
+          name: 'Səhra Günəşi',
+          swatches: ['#2b1b0e', '#ff9f1c', '#ff5e3a'],
+          boardGrad: ['#1d130a', '#140d07', '#0d0804'],
+          themeColor: '#120c07',
+          reqText: '5 000 xal və ya 2 tapşırıq',
+          isUnlocked: function (st) {
+            return st.stats.bestScore >= 5000 || st.retention.totalQuestsCompleted >= 2;
+          }
+        },
+        {
+          id: 'ice_crystal',
+          name: 'Buz Kristalı',
+          swatches: ['#0d283d', '#00d2ff', '#38ef7d'],
+          boardGrad: ['#0b1e30', '#081624', '#050e18'],
+          themeColor: '#051019',
+          reqText: '10 000 xal və ya 5 tapşırıq',
+          isUnlocked: function (st) {
+            return st.stats.bestScore >= 10000 || st.retention.totalQuestsCompleted >= 5;
+          }
+        },
+        {
+          id: 'volcano_ember',
+          name: 'Vulkan Qızı',
+          swatches: ['#2b0e16', '#ff385c', '#ff922b'],
+          boardGrad: ['#1f0b11', '#15070c', '#0c0407'],
+          themeColor: '#120609',
+          reqText: '20 000 xal və ya 3 gün seriya',
+          isUnlocked: function (st) {
+            return st.stats.bestScore >= 20000 || st.retention.streakCount >= 3;
+          }
+        }
+      ];
+
+      function getThemeDefById(id) {
+        for (var i = 0; i < THEME_DEFS.length; i++) {
+          if (THEME_DEFS[i].id === id) return THEME_DEFS[i];
+        }
+        return THEME_DEFS[0];
+      }
+
+      // Location-agnostic calendar date helpers (Temporal.PlainDate with zero-dep UTC day fallback)
+      function getTodayCalendarYmd() {
+        try {
+          if (typeof Temporal !== 'undefined' && Temporal.Now && typeof Temporal.Now.plainDateISO === 'function') {
+            return Temporal.Now.plainDateISO().toString();
+          }
+        } catch (_) {}
+        var d = new Date();
+        var yyyy = d.getFullYear();
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        return yyyy + '-' + mm + '-' + dd;
+      }
+
+      function calendarDaysDiff(fromYmd, toYmd) {
+        if (!fromYmd || !toYmd) return 999;
+        if (fromYmd === toYmd) return 0;
+        try {
+          if (typeof Temporal !== 'undefined' && Temporal.PlainDate) {
+            var d1 = Temporal.PlainDate.from(fromYmd);
+            var d2 = Temporal.PlainDate.from(toYmd);
+            return d2.since(d1, { largestUnit: 'days' }).days;
+          }
+        } catch (_) {}
+        var p1 = String(fromYmd).split('-');
+        var p2 = String(toYmd).split('-');
+        if (p1.length !== 3 || p2.length !== 3) return 999;
+        var u1 = Date.UTC(parseInt(p1[0], 10), parseInt(p1[1], 10) - 1, parseInt(p1[2], 10));
+        var u2 = Date.UTC(parseInt(p2[0], 10), parseInt(p2[1], 10) - 1, parseInt(p2[2], 10));
+        return Math.round((u2 - u1) / 86400000);
+      }
+
+      var QUEST_BUCKETS = [
+        [
+          { id: 'combo2_2x', metric: 'run_combo2', isMax: true,  target: 2, title: '1 oyunda 2 dəfə x2 kombo et' },
+          { id: 'combo3_1x', metric: 'run_combo3', isMax: true,  target: 1, title: '1 oyunda x3 kombo et' },
+          { id: 'fever_1x',  metric: 'fever_act',  isMax: false, target: 1, title: 'Qızğın Rejimi 1 dəfə aktivləşdir' }
+        ],
+        [
+          { id: 'score_3000', metric: 'max_score', isMax: true, target: 3000, title: '3 000 xala çat' },
+          { id: 'score_4500', metric: 'max_score', isMax: true, target: 4500, title: '4 500 xala çat' },
+          { id: 'level_2',    metric: 'max_level', isMax: true, target: 2,    title: '2-ci səviyyəyə (SV. 2) çat' }
+        ],
+        [
+          { id: 'lines_15',  metric: 'lines_sum',  isMax: false, target: 15, title: '15 xətt təmizlə' },
+          { id: 'lines_10',  metric: 'lines_sum',  isMax: false, target: 10, title: '10 xətt təmizlə' },
+          { id: 'pieces_24', metric: 'pieces_sum', isMax: false, target: 24, title: '24 fiqur yerləşdir' }
+        ]
+      ];
+
+      function generateDailyQuestsForDate(ymdStr) {
+        var h = 2166136261 >>> 0;
+        var s = String(ymdStr || '2026-01-01');
+        for (var i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        function seededNext() {
+          h = (h + 0x6d2b79f5) >>> 0;
+          var t = Math.imul(h ^ (h >>> 15), 1 | h);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return (t ^ (t >>> 14)) >>> 0;
+        }
+        var picked = [];
+        for (var b = 0; b < QUEST_BUCKETS.length; b++) {
+          var pool = QUEST_BUCKETS[b];
+          var tmpl = pool[seededNext() % pool.length];
+          picked.push({
+            id: tmpl.id,
+            metric: tmpl.metric,
+            isMax: tmpl.isMax,
+            target: tmpl.target,
+            title: tmpl.title,
+            progress: 0,
+            done: false
+          });
+        }
+        return picked;
+      }
+
       function createDefaultAppState() {
+        var today = getTodayCalendarYmd();
         return {
           profile: {
             nickname: 'Oyunçu',
@@ -2237,11 +3031,50 @@
             thumbOffset: 'medium',
             fxQuality: 'high',
             lastMode: 'classic'
+          },
+          retention: {
+            dailyDate: today,
+            quests: generateDailyQuestsForDate(today),
+            totalQuestsCompleted: 0,
+            streakCount: 0,
+            lastPlayedDate: '',
+            selectedTheme: 'night_neon'
           }
         };
       }
 
       var appState = createDefaultAppState();
+
+      function ensureDailyRetentionState() {
+        var today = getTodayCalendarYmd();
+        var changed = false;
+        if (!appState.retention || typeof appState.retention !== 'object') {
+          appState.retention = createDefaultAppState().retention;
+          changed = true;
+        }
+        if (
+          appState.retention.dailyDate !== today ||
+          !Array.isArray(appState.retention.quests) ||
+          appState.retention.quests.length !== 3
+        ) {
+          appState.retention.dailyDate = today;
+          appState.retention.quests = generateDailyQuestsForDate(today);
+          changed = true;
+        }
+        if (appState.retention.lastPlayedDate) {
+          var gap = calendarDaysDiff(appState.retention.lastPlayedDate, today);
+          if (gap > 1 && appState.retention.streakCount !== 0) {
+            appState.retention.streakCount = 0;
+            changed = true;
+          }
+        }
+        var thDef = getThemeDefById(appState.retention.selectedTheme);
+        if (!thDef.isUnlocked(appState)) {
+          appState.retention.selectedTheme = 'night_neon';
+          changed = true;
+        }
+        if (changed) saveAppState();
+      }
 
       function loadAppState() {
         var def = createDefaultAppState();
@@ -2276,6 +3109,26 @@
                 def.settings.fxQuality = parsed.settings.fxQuality === 'low' ? 'low' : 'high';
                 def.settings.lastMode = parsed.settings.lastMode === 'hard' ? 'hard' : 'classic';
               }
+              if (parsed.retention && typeof parsed.retention === 'object') {
+                def.retention.dailyDate = String(parsed.retention.dailyDate || '');
+                if (Array.isArray(parsed.retention.quests) && parsed.retention.quests.length === 3) {
+                  def.retention.quests = parsed.retention.quests.map(function (q) {
+                    return {
+                      id: String(q.id || ''),
+                      metric: String(q.metric || ''),
+                      isMax: !!q.isMax,
+                      target: Math.max(1, parseInt(q.target, 10) || 1),
+                      title: String(q.title || ''),
+                      progress: Math.max(0, parseInt(q.progress, 10) || 0),
+                      done: !!q.done
+                    };
+                  });
+                }
+                def.retention.totalQuestsCompleted = Math.max(0, parseInt(parsed.retention.totalQuestsCompleted, 10) || 0);
+                def.retention.streakCount = Math.max(0, parseInt(parsed.retention.streakCount, 10) || 0);
+                def.retention.lastPlayedDate = String(parsed.retention.lastPlayedDate || '');
+                def.retention.selectedTheme = String(parsed.retention.selectedTheme || 'night_neon');
+              }
             }
           } else {
             // Migrate legacy V1 best score & sound preference seamlessly
@@ -2286,6 +3139,7 @@
           }
         } catch (_) {}
         appState = def;
+        ensureDailyRetentionState();
       }
 
       function saveAppState() {
@@ -2297,6 +3151,146 @@
       }
 
       loadAppState();
+
+      /* =====================================================================
+         2C. SILENT TELEMETRY & HIDDEN ADAPTIVE DIRECTOR (qum_blast_telemetry_v1)
+      ===================================================================== */
+      var TELEMETRY_STORAGE_KEY = 'qum_blast_telemetry_v1';
+      var DEBUG_OVERLAY_ENABLED = false;
+      try {
+        DEBUG_OVERLAY_ENABLED = new URLSearchParams(window.location.search).has('debug');
+      } catch (_) {}
+
+      function createDefaultTelemetry() {
+        return {
+          v: 1,
+          totalSessionSec: 0,
+          sessionsCount: 0,
+          totalMoves: 0,
+          avgMoveSec: 2.8,
+          earlyLossStreak: 0,
+          highScoreStreak: 0,
+          colorPlaced: [0, 0, 0, 0, 0, 0],
+          colorCleared: [0, 0, 0, 0, 0, 0],
+          zoneDrops: [0, 0, 0],
+          dangerApproaches: 0
+        };
+      }
+
+      var ddaTelemetry = createDefaultTelemetry();
+
+      function loadTelemetry() {
+        var def = createDefaultTelemetry();
+        try {
+          var raw = localStorage.getItem(TELEMETRY_STORAGE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              def.totalSessionSec = Math.max(0, Number(p.totalSessionSec) || 0);
+              def.sessionsCount = Math.max(0, parseInt(p.sessionsCount, 10) || 0);
+              def.totalMoves = Math.max(0, parseInt(p.totalMoves, 10) || 0);
+              var am = Number(p.avgMoveSec);
+              def.avgMoveSec = (am > 0.2 && am < 60) ? am : 2.8;
+              def.earlyLossStreak = Math.max(0, parseInt(p.earlyLossStreak, 10) || 0);
+              def.highScoreStreak = Math.max(0, parseInt(p.highScoreStreak, 10) || 0);
+              if (Array.isArray(p.colorPlaced) && p.colorPlaced.length >= 6) {
+                for (var i = 1; i <= 5; i++) def.colorPlaced[i] = Math.max(0, Number(p.colorPlaced[i]) || 0);
+              }
+              if (Array.isArray(p.colorCleared) && p.colorCleared.length >= 6) {
+                for (var j = 1; j <= 5; j++) def.colorCleared[j] = Math.max(0, Number(p.colorCleared[j]) || 0);
+              }
+              if (Array.isArray(p.zoneDrops) && p.zoneDrops.length === 3) {
+                for (var z = 0; z < 3; z++) def.zoneDrops[z] = Math.max(0, parseInt(p.zoneDrops[z], 10) || 0);
+              }
+              def.dangerApproaches = Math.max(0, parseInt(p.dangerApproaches, 10) || 0);
+            }
+          }
+        } catch (_) {}
+        def.sessionsCount += 1;
+        ddaTelemetry = def;
+      }
+
+      var lastTelemetrySaveMs = 0;
+      function saveTelemetry(forceNow) {
+        var now = Date.now();
+        if (!forceNow && now - lastTelemetrySaveMs < 3500) return;
+        lastTelemetrySaveMs = now;
+        try {
+          localStorage.setItem(TELEMETRY_STORAGE_KEY, JSON.stringify(ddaTelemetry));
+        } catch (_) {}
+      }
+
+      loadTelemetry();
+      saveTelemetry(true);
+
+      var ddaRun = {
+        elapsedSec: 0,
+        cycleSec: 56,
+        lastMoveAtSec: 0,
+        movesInRun: 0,
+        movesSinceClutch: 4,
+        inDangerApproach: false,
+        tension: 0.18,
+        waveStage: 'warmup',
+        clutchActiveLastSpawn: false
+      };
+
+      function resetDdaForNewRun() {
+        ddaRun.elapsedSec = 0;
+        ddaRun.cycleSec = 47 + randFloat() * 21; // ~47-68s natural cycle (within 45-70s)
+        ddaRun.lastMoveAtSec = 0;
+        ddaRun.movesInRun = 0;
+        ddaRun.movesSinceClutch = 4;
+        ddaRun.inDangerApproach = false;
+        ddaRun.tension = 0.16;
+        ddaRun.waveStage = 'warmup';
+        ddaRun.clutchActiveLastSpawn = false;
+      }
+
+      function cosInterp(a, b, u) {
+        var clamped = u < 0 ? 0 : (u > 1 ? 1 : u);
+        return a + (b - a) * (0.5 - 0.5 * Math.cos(Math.PI * clamped));
+      }
+
+      function computeDirectorTension(currScore) {
+        var t = ddaRun.elapsedSec;
+        var base = 0.2;
+        if (t < 45) {
+          ddaRun.waveStage = 'warmup';
+          base = cosInterp(0.16, 0.46, t / 45);
+        } else {
+          var cyc = ddaRun.cycleSec || 56;
+          var u = ((t - 45) % cyc) / cyc;
+          if (u < 0.42) {
+            ddaRun.waveStage = 'pressure';
+            base = cosInterp(0.46, 0.85, u / 0.42);
+          } else if (u < 0.68) {
+            ddaRun.waveStage = 'relief';
+            base = cosInterp(0.85, 0.28, (u - 0.42) / 0.26);
+          } else {
+            ddaRun.waveStage = 'tighten';
+            base = cosInterp(0.28, 0.76, (u - 0.68) / 0.32);
+          }
+        }
+
+        // Soft pace & high-score pressure nudge
+        if (ddaRun.movesInRun >= 4 && ddaTelemetry.avgMoveSec < 2.15) {
+          base += 0.08;
+        }
+        if (currScore >= 9000 || ddaTelemetry.highScoreStreak >= 2) {
+          base += Math.min(0.10, 0.04 + currScore / 220000);
+        }
+
+        // Mercy scaling after 2-3+ consecutive low-score early losses
+        if (ddaTelemetry.earlyLossStreak >= 2) {
+          var mercy = Math.min(0.22, 0.12 + (ddaTelemetry.earlyLossStreak - 2) * 0.05);
+          var earlyFade = t < 85 ? 1.0 : 0.45;
+          base -= mercy * earlyFade;
+        }
+
+        ddaRun.tension = Math.max(0.0, Math.min(1.0, base));
+        return ddaRun.tension;
+      }
 
       /* =====================================================================
          3. PROGRESSIVE LEVEL SYSTEM (SV. 1 -> SV. 2 -> SV. 3 -> SV. 4+)
@@ -2486,44 +3480,136 @@
       }
 
       var PENTATONIC_SEMITONES = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
-      function playComboClearSound(comboLevel) {
+      function playComboClearSound(comboLevel, isFeverActive) {
         var ctx = ensureAudio();
         if (!ctx) return;
         var now = ctx.currentTime;
         var stepIdx = Math.min(Math.max(0, (comboLevel || 1) - 1), PENTATONIC_SEMITONES.length - 1);
         var rootSemi = PENTATONIC_SEMITONES[stepIdx];
-        var baseFreq = 330 * Math.pow(2, rootSemi / 12);
+        var baseFreq = (isFeverActive ? 370 : 330) * Math.pow(2, rootSemi / 12);
 
-        var intervals = [0, 4, 7, 12];
-        var noteCount = comboLevel >= 2 ? 4 : 3;
+        var intervals = isFeverActive ? [0, 4, 7, 12, 16] : [0, 4, 7, 12];
+        var noteCount = isFeverActive ? 5 : (comboLevel >= 2 ? 4 : 3);
+        var peakGain = isFeverActive ? 0.165 : 0.13;
         for (var i = 0; i < noteCount; i++) {
-          var t = now + i * 0.038;
+          var t = now + i * (isFeverActive ? 0.03 : 0.038);
           var osc = ctx.createOscillator();
           var g = ctx.createGain();
-          osc.type = i === noteCount - 1 ? 'triangle' : 'sine';
+          osc.type = isFeverActive ? (i % 2 === 0 ? 'triangle' : 'sawtooth') : (i === noteCount - 1 ? 'triangle' : 'sine');
           var f = baseFreq * Math.pow(2, intervals[i] / 12);
           osc.frequency.setValueAtTime(f, t);
-          osc.frequency.exponentialRampToValueAtTime(f * 1.02, t + 0.18);
-          g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(0.13, t + 0.012);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-          osc.connect(g);
+          osc.frequency.exponentialRampToValueAtTime(f * (isFeverActive ? 1.035 : 1.02), t + 0.22);
+
+          if (isFeverActive && osc.type === 'sawtooth') {
+            var lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(2400, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(peakGain * 0.65, t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+            osc.connect(lp);
+            lp.connect(g);
+          } else {
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(peakGain, t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.001, t + (isFeverActive ? 0.30 : 0.24));
+            osc.connect(g);
+          }
           g.connect(masterGain);
           osc.start(t);
-          osc.stop(t + 0.26);
+          osc.stop(t + 0.32);
         }
 
         var sub = ctx.createOscillator();
         var subG = ctx.createGain();
         sub.type = 'sine';
-        sub.frequency.setValueAtTime(140 + stepIdx * 8, now);
-        sub.frequency.exponentialRampToValueAtTime(48, now + 0.16);
-        subG.gain.setValueAtTime(0.18, now);
-        subG.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        sub.frequency.setValueAtTime((isFeverActive ? 165 : 140) + stepIdx * 8, now);
+        sub.frequency.exponentialRampToValueAtTime(46, now + (isFeverActive ? 0.22 : 0.16));
+        subG.gain.setValueAtTime(isFeverActive ? 0.24 : 0.18, now);
+        subG.gain.exponentialRampToValueAtTime(0.001, now + (isFeverActive ? 0.24 : 0.18));
         sub.connect(subG);
         subG.connect(masterGain);
         sub.start(now);
-        sub.stop(now + 0.19);
+        sub.stop(now + 0.25);
+      }
+
+      function playFeverActivateSound() {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        var now = ctx.currentTime;
+        var chord = [523.25, 659.25, 783.99, 1046.5];
+        for (var i = 0; i < chord.length; i++) {
+          var t = now + i * 0.042;
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(chord[i], t);
+          osc.frequency.exponentialRampToValueAtTime(chord[i] * 1.03, t + 0.28);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.15, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(t);
+          osc.stop(t + 0.34);
+        }
+      }
+
+      function playShockwaveChargeSound() {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        var now = ctx.currentTime;
+        var notes = [587.33, 880, 1174.66];
+        for (var i = 0; i < notes.length; i++) {
+          var t = now + i * 0.045;
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[i], t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.12, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(t);
+          osc.stop(t + 0.22);
+        }
+      }
+
+      function playShockwaveBlastSound() {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        var now = ctx.currentTime;
+
+        var boom = ctx.createOscillator();
+        var bGain = ctx.createGain();
+        boom.type = 'sine';
+        boom.frequency.setValueAtTime(190, now);
+        boom.frequency.exponentialRampToValueAtTime(38, now + 0.34);
+        bGain.gain.setValueAtTime(0.28, now);
+        bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        boom.connect(bGain);
+        bGain.connect(masterGain);
+        boom.start(now);
+        boom.stop(now + 0.38);
+
+        if (noiseBuffer) {
+          var nSrc = ctx.createBufferSource();
+          nSrc.buffer = noiseBuffer;
+          var filt = ctx.createBiquadFilter();
+          filt.type = 'bandpass';
+          filt.frequency.setValueAtTime(2800, now);
+          filt.frequency.exponentialRampToValueAtTime(420, now + 0.36);
+          filt.Q.value = 1.1;
+          var nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.22, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          nSrc.connect(filt);
+          filt.connect(nGain);
+          nGain.connect(masterGain);
+          nSrc.start(now);
+          nSrc.stop(now + 0.4);
+        }
       }
 
       function playLevelUpSound() {
@@ -2573,62 +3659,67 @@
       // tier: 1 = standard SV.1+, tier: 2 = large/complex SV.2+ (or Hard mode)
       var RAW_SHAPES = [
         // Standard shapes (tier 1)
-        { tier: 1, w: 12, cells: [[0,0],[1,0],[0,1],[1,1]] },             // 2x2
-        { tier: 1, w: 11, cells: [[0,0],[1,0],[2,0]] },                   // 1x3
-        { tier: 1, w: 10, cells: [[0,0],[0,1],[0,2]] },                   // 3x1
-        { tier: 1, w: 8,  cells: [[0,0],[1,0],[2,0],[3,0]] },             // 1x4
-        { tier: 1, w: 6,  cells: [[0,0],[0,1],[0,2],[0,3]] },             // 4x1
-        { tier: 1, w: 7,  cells: [[0,0],[1,0]] },                         // 1x2
-        { tier: 1, w: 6,  cells: [[0,0],[0,1]] },                         // 2x1
-        { tier: 1, w: 7,  cells: [[0,0],[1,0],[0,1]] },                   // Small L (4 rot)
-        { tier: 1, w: 7,  cells: [[0,0],[1,0],[1,1]] },
-        { tier: 1, w: 7,  cells: [[0,0],[0,1],[1,1]] },
-        { tier: 1, w: 7,  cells: [[1,0],[0,1],[1,1]] },
-        { tier: 1, w: 7,  cells: [[0,0],[0,1],[0,2],[1,2]] },             // L & J (8 rot)
-        { tier: 1, w: 7,  cells: [[0,0],[1,0],[2,0],[0,1]] },
-        { tier: 1, w: 7,  cells: [[0,0],[1,0],[1,1],[1,2]] },
-        { tier: 1, w: 7,  cells: [[2,0],[0,1],[1,1],[2,1]] },
-        { tier: 1, w: 7,  cells: [[1,0],[1,1],[0,2],[1,2]] },
-        { tier: 1, w: 7,  cells: [[0,0],[0,1],[1,1],[2,1]] },
-        { tier: 1, w: 7,  cells: [[0,0],[1,0],[0,1],[0,2]] },
-        { tier: 1, w: 7,  cells: [[0,0],[1,0],[2,0],[2,1]] },
-        { tier: 1, w: 8,  cells: [[0,0],[1,0],[2,0],[1,1]] },             // T (4 rot)
-        { tier: 1, w: 8,  cells: [[1,0],[0,1],[1,1],[2,1]] },
-        { tier: 1, w: 6,  cells: [[0,0],[0,1],[1,1],[0,2]] },
-        { tier: 1, w: 6,  cells: [[1,0],[0,1],[1,1],[1,2]] },
-        { tier: 1, w: 7,  cells: [[0,0],[1,0],[1,1],[2,1]] },             // Z & S (4 rot)
-        { tier: 1, w: 7,  cells: [[1,0],[2,0],[0,1],[1,1]] },
-        { tier: 1, w: 6,  cells: [[1,0],[0,1],[1,1],[0,2]] },
-        { tier: 1, w: 6,  cells: [[0,0],[0,1],[1,1],[1,2]] },
+        { tier: 1, smooth: true,  asym: false, w: 12, cells: [[0,0],[1,0],[0,1],[1,1]] },             // 2x2
+        { tier: 1, smooth: true,  asym: false, w: 11, cells: [[0,0],[1,0],[2,0]] },                   // 1x3
+        { tier: 1, smooth: false, asym: false, w: 10, cells: [[0,0],[0,1],[0,2]] },                   // 3x1
+        { tier: 1, smooth: true,  asym: false, w: 8,  cells: [[0,0],[1,0],[2,0],[3,0]] },             // 1x4
+        { tier: 1, smooth: false, asym: false, w: 6,  cells: [[0,0],[0,1],[0,2],[0,3]] },             // 4x1
+        { tier: 1, smooth: true,  asym: false, w: 7,  cells: [[0,0],[1,0]] },                         // 1x2
+        { tier: 1, smooth: true,  asym: false, w: 6,  cells: [[0,0],[0,1]] },                         // 2x1
+        { tier: 1, smooth: true,  asym: true,  w: 7,  cells: [[0,0],[1,0],[0,1]] },                   // Small L (4 rot)
+        { tier: 1, smooth: true,  asym: true,  w: 7,  cells: [[0,0],[1,0],[1,1]] },
+        { tier: 1, smooth: true,  asym: true,  w: 7,  cells: [[0,0],[0,1],[1,1]] },
+        { tier: 1, smooth: true,  asym: true,  w: 7,  cells: [[1,0],[0,1],[1,1]] },
+        { tier: 1, smooth: false, asym: true,  w: 7,  cells: [[0,0],[0,1],[0,2],[1,2]] },             // L & J (8 rot)
+        { tier: 1, smooth: true,  asym: true,  w: 7,  cells: [[0,0],[1,0],[2,0],[0,1]] },
+        { tier: 1, smooth: false, asym: true,  w: 7,  cells: [[0,0],[1,0],[1,1],[1,2]] },
+        { tier: 1, smooth: true,  asym: true,  w: 7,  cells: [[2,0],[0,1],[1,1],[2,1]] },
+        { tier: 1, smooth: false, asym: true,  w: 7,  cells: [[1,0],[1,1],[0,2],[1,2]] },
+        { tier: 1, smooth: true,  asym: true,  w: 7,  cells: [[0,0],[0,1],[1,1],[2,1]] },
+        { tier: 1, smooth: false, asym: true,  w: 7,  cells: [[0,0],[1,0],[0,1],[0,2]] },
+        { tier: 1, smooth: true,  asym: true,  w: 7,  cells: [[0,0],[1,0],[2,0],[2,1]] },
+        { tier: 1, smooth: true,  asym: true,  w: 8,  cells: [[0,0],[1,0],[2,0],[1,1]] },             // T (4 rot)
+        { tier: 1, smooth: true,  asym: true,  w: 8,  cells: [[1,0],[0,1],[1,1],[2,1]] },
+        { tier: 1, smooth: false, asym: true,  w: 6,  cells: [[0,0],[0,1],[1,1],[0,2]] },
+        { tier: 1, smooth: false, asym: true,  w: 6,  cells: [[1,0],[0,1],[1,1],[1,2]] },
+        { tier: 1, smooth: false, asym: true,  w: 7,  cells: [[0,0],[1,0],[1,1],[2,1]] },             // Z & S (4 rot)
+        { tier: 1, smooth: false, asym: true,  w: 7,  cells: [[1,0],[2,0],[0,1],[1,1]] },
+        { tier: 1, smooth: false, asym: true,  w: 6,  cells: [[1,0],[0,1],[1,1],[0,2]] },
+        { tier: 1, smooth: false, asym: true,  w: 6,  cells: [[0,0],[0,1],[1,1],[1,2]] },
 
         // Complex / Heavy shapes unlocked at SV. 2+ & Hard mode (tier 2)
-        { tier: 2, w: 8,  cells: [[1,0],[0,1],[1,1],[2,1],[1,2]] },       // '+' Pentomino
-        { tier: 2, w: 7,  cells: [[0,0],[0,1],[0,2],[1,2],[2,2]] },       // Big 3x3 L (4 rot)
-        { tier: 2, w: 7,  cells: [[2,0],[2,1],[0,2],[1,2],[2,2]] },
-        { tier: 2, w: 7,  cells: [[0,0],[1,0],[2,0],[0,1],[0,2]] },
-        { tier: 2, w: 7,  cells: [[0,0],[1,0],[2,0],[2,1],[2,2]] },
-        { tier: 2, w: 8,  cells: [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]] }, // 3x2 Thick Block
-        { tier: 2, w: 7,  cells: [[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]] }, // 2x3 Thick Block
-        { tier: 2, w: 6,  cells: [[0,0],[2,0],[0,1],[1,1],[2,1]] },       // U Pentomino (2 rot)
-        { tier: 2, w: 6,  cells: [[0,0],[1,0],[2,0],[0,1],[2,1]] },
-        { tier: 2, w: 6,  cells: [[0,0],[1,0],[1,1],[1,2],[2,2]] }        // Z5 Pentomino
+        { tier: 2, smooth: false, asym: true,  w: 8,  cells: [[1,0],[0,1],[1,1],[2,1],[1,2]] },       // '+' Pentomino
+        { tier: 2, smooth: false, asym: true,  w: 7,  cells: [[0,0],[0,1],[0,2],[1,2],[2,2]] },       // Big 3x3 L (4 rot)
+        { tier: 2, smooth: false, asym: true,  w: 7,  cells: [[2,0],[2,1],[0,2],[1,2],[2,2]] },
+        { tier: 2, smooth: false, asym: true,  w: 7,  cells: [[0,0],[1,0],[2,0],[0,1],[0,2]] },
+        { tier: 2, smooth: false, asym: true,  w: 7,  cells: [[0,0],[1,0],[2,0],[2,1],[2,2]] },
+        { tier: 2, smooth: true,  asym: false, w: 8,  cells: [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]] }, // 3x2 Thick Block
+        { tier: 2, smooth: false, asym: false, w: 7,  cells: [[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]] }, // 2x3 Thick Block
+        { tier: 2, smooth: false, asym: true,  w: 6,  cells: [[0,0],[2,0],[0,1],[1,1],[2,1]] },       // U Pentomino (2 rot)
+        { tier: 2, smooth: false, asym: true,  w: 6,  cells: [[0,0],[1,0],[2,0],[0,1],[2,1]] },
+        { tier: 2, smooth: false, asym: true,  w: 6,  cells: [[0,0],[1,0],[1,1],[1,2],[2,2]] }        // Z5 Pentomino
       ];
 
       var SHAPES = [];
+      var SHAPES_BY_SIZE = [];
       (function compileShapes() {
         for (var i = 0; i < RAW_SHAPES.length; i++) {
           var raw = RAW_SHAPES[i];
-          var maxC = 0, maxR = 0;
+          var maxC = 0, maxR = 0, sumX = 0;
           var occupied = {};
           for (var j = 0; j < raw.cells.length; j++) {
             var c = raw.cells[j][0];
             var r = raw.cells[j][1];
             if (c > maxC) maxC = c;
             if (r > maxR) maxR = r;
+            sumX += c;
             occupied[c + ',' + r] = true;
           }
           var cols = maxC + 1;
           var rows = maxR + 1;
+          var avgX = sumX / raw.cells.length;
+          var centerCol = (cols - 1) * 0.5;
+          var massBias = avgX < centerCol - 0.08 ? -1 : (avgX > centerCol + 0.08 ? 1 : 0);
 
           var edges = [];
           for (var k = 0; k < raw.cells.length; k++) {
@@ -2640,8 +3731,11 @@
             if (!occupied[(cx - 1) + ',' + cy]) edges.push([cx, cy, cx, cy + 1]);
           }
 
-          SHAPES.push({
+          var compiled = {
             tier: raw.tier,
+            isSmooth: !!raw.smooth,
+            isAsym: !!raw.asym,
+            massBias: massBias,
             baseWeight: raw.w,
             cells: raw.cells,
             cols: cols,
@@ -2649,12 +3743,18 @@
             grainW: cols * GRAIN_SCALE,
             grainH: rows * GRAIN_SCALE,
             edges: edges
-          });
+          };
+          SHAPES.push(compiled);
+          SHAPES_BY_SIZE.push(compiled);
         }
+        SHAPES_BY_SIZE.sort(function (a, b) {
+          if (a.cells.length !== b.cells.length) return a.cells.length - b.cells.length;
+          return (a.cols * a.rows) - (b.cols * b.rows);
+        });
       })();
 
-      // Difficulty parameters determined dynamically from (currentLevel, gameMode)
-      function getDifficultyRules(lvl, mode) {
+      // Difficulty parameters determined dynamically from (currentLevel, gameMode) + subtle DDA ±15-25% nudge
+      function getDifficultyRules(lvl, mode, directorCtx) {
         var isHard = mode === 'hard';
         var numColors = (isHard || lvl >= 2) ? 5 : 4;
         var allowComplexShapes = isHard || lvl >= 2;
@@ -2681,47 +3781,77 @@
           stoneChance = Math.min(0.50, 0.28 + (lvl - 3) * 0.07);
         }
 
+        if (directorCtx) {
+          var tens = directorCtx.tension;
+          if (directorCtx.isWarmup || tens < 0.36) {
+            complexMultiplier *= 0.82;
+            biColorChance *= 0.82;
+            stoneChance *= 0.80;
+          } else if (tens >= 0.65) {
+            var push = 1 + Math.min(0.22, (tens - 0.5) * 0.44);
+            complexMultiplier *= push;
+            biColorChance = Math.min(0.68, biColorChance * push);
+            stoneChance = Math.min(0.56, stoneChance * push);
+          }
+        }
+
         return {
           numColors: numColors,
           complexMultiplier: complexMultiplier,
           biColorChance: biColorChance,
-          stoneChance: stoneChance
+          stoneChance: stoneChance,
+          director: directorCtx || null
         };
+      }
+
+      function computeShapeWeight(sh, rules) {
+        var w = sh.tier === 1 ? sh.baseWeight : (sh.baseWeight * rules.complexMultiplier);
+        if (sh.tier === 1 && rules.complexMultiplier > 1.3 && sh.cells.length <= 2) {
+          w *= 0.6;
+        }
+        var dir = rules.director;
+        if (dir && w > 0) {
+          if (dir.isWarmup || dir.tension < 0.36) {
+            // Warmup / relief / mercy: +18-22% on smooth clearable shapes, -16% on awkward shapes
+            w *= sh.isSmooth ? 1.21 : 0.84;
+          } else if (dir.tension >= 0.64) {
+            // Pressure peak: +18-24% on asymmetric shapes & shapes challenging overused zone
+            if (sh.isAsym) w *= 1.21;
+            else if (sh.isSmooth && sh.cells.length <= 3) w *= 0.84;
+            if (
+              (dir.overusedZone === 0 && sh.massBias < 0) ||
+              (dir.overusedZone === 2 && sh.massBias > 0) ||
+              (dir.overusedZone === 1 && sh.cols >= 3 && sh.isAsym)
+            ) {
+              w *= 1.16;
+            }
+          }
+        }
+        return w;
       }
 
       function pickShapeForRules(rules) {
         var totalW = 0;
         for (var i = 0; i < SHAPES.length; i++) {
-          var sh = SHAPES[i];
-          var w = sh.tier === 1 ? sh.baseWeight : (sh.baseWeight * rules.complexMultiplier);
-          if (sh.tier === 1 && rules.complexMultiplier > 1.3 && sh.cells.length <= 2) {
-            // Slightly reduce tiny 2-block helpers at high levels so board management gets tougher
-            w *= 0.6;
-          }
-          totalW += w;
+          totalW += computeShapeWeight(SHAPES[i], rules);
         }
 
         var r = randFloat() * totalW;
         var acc = 0;
         for (var j = 0; j < SHAPES.length; j++) {
-          var s = SHAPES[j];
-          var sw = s.tier === 1 ? s.baseWeight : (s.baseWeight * rules.complexMultiplier);
-          if (s.tier === 1 && rules.complexMultiplier > 1.3 && s.cells.length <= 2) {
-            sw *= 0.6;
-          }
-          acc += sw;
-          if (r <= acc) return s;
+          acc += computeShapeWeight(SHAPES[j], rules);
+          if (r <= acc) return SHAPES[j];
         }
         return SHAPES[0];
       }
 
-      function createPieceInstance(primaryColor, rules) {
-        var shape = pickShapeForRules(rules);
+      function createPieceInstance(primaryColor, rules, forcedShape, forcePureClear) {
+        var shape = forcedShape || pickShapeForRules(rules);
         var colorA = primaryColor || (1 + randInt(rules.numColors));
         var nCells = shape.cells.length;
         var cellColors = new Uint8Array(nCells);
 
-        var isBiColor = nCells >= 3 && randFloat() < rules.biColorChance;
+        var isBiColor = !forcePureClear && nCells >= 3 && randFloat() < rules.biColorChance;
         var colorB = colorA;
         if (isBiColor) {
           colorB = 1 + randInt(rules.numColors - 1);
@@ -2752,7 +3882,7 @@
 
         // SV.4+ Stone Sand injection: convert 1 block on >=4-cell piece into Stone Sand
         var hasStone = false;
-        if (nCells >= 4 && randFloat() < rules.stoneChance) {
+        if (!forcePureClear && nCells >= 4 && randFloat() < rules.stoneChance) {
           var stoneCellIdx = randInt(nCells);
           cellColors[stoneCellIdx] = COLOR_STONE;
           hasStone = true;
@@ -3129,6 +4259,8 @@
         menuNickText: document.getElementById('menu-nick-text'),
         menuRankText: document.getElementById('menu-rank-text'),
         menuBestText: document.getElementById('menu-best-text'),
+        menuStreakBadge: document.getElementById('menu-streak-badge'),
+        dailyQuestsList: document.getElementById('daily-quests-list'),
         modeClassicBtn: document.getElementById('mode-classic-btn'),
         modeHardBtn: document.getElementById('mode-hard-btn'),
         startPlayBtn: document.getElementById('start-play-btn'),
@@ -3141,10 +4273,15 @@
         hudModeTag: document.getElementById('hud-mode-tag'),
         scoreVal: document.getElementById('score-val'),
         bestVal: document.getElementById('best-val'),
+        shockwaveBtn: document.getElementById('shockwave-btn'),
         soundBtn: document.getElementById('sound-btn'),
         iconSoundOn: document.getElementById('icon-sound-on'),
         iconSoundOff: document.getElementById('icon-sound-off'),
         pauseBtn: document.getElementById('pause-btn'),
+
+        feverStrip: document.getElementById('fever-strip'),
+        feverStatus: document.getElementById('fever-status'),
+        feverProgress: document.getElementById('fever-progress'),
 
         boardStage: document.getElementById('board-stage'),
         boardFrame: document.getElementById('board-frame'),
@@ -3185,6 +4322,7 @@
         saveNickBtn: document.getElementById('save-nick-btn'),
         nickSaveStatus: document.getElementById('nick-save-status'),
         avatarGrid: document.getElementById('avatar-grid'),
+        themeGrid: document.getElementById('theme-grid'),
         statBestScore: document.getElementById('stat-best-score'),
         statGamesPlayed: document.getElementById('stat-games-played'),
         statMaxCombo: document.getElementById('stat-max-combo'),
@@ -3213,8 +4351,11 @@
         confirmResetBtn: document.getElementById('confirm-reset-btn'),
 
         gameoverDialog: document.getElementById('gameover-dialog'),
+        goConfettiCanvas: document.getElementById('go-confetti-canvas'),
         goBadge: document.getElementById('go-new-record'),
         goReason: document.getElementById('gameover-reason'),
+        goHookBox: document.getElementById('go-hook-box'),
+        goHookText: document.getElementById('go-hook-text'),
         goFinalScore: document.getElementById('go-final-score'),
         goFinalLevel: document.getElementById('go-final-level'),
         goBestScore: document.getElementById('go-best-score'),
@@ -3226,6 +4367,7 @@
       var boardCtx = dom.boardCanvas.getContext('2d');
       var dragCtx = dom.dragCanvas.getContext('2d');
       var slotCtxs = dom.slotCanvases.map(function (c) { return c.getContext('2d'); });
+      var confettiCtx = dom.goConfettiCanvas ? dom.goConfettiCanvas.getContext('2d') : null;
 
       var activeView = 'MENU'; // 'MENU' | 'GAME'
       var gameMode = appState.settings.lastMode || 'classic'; // 'classic' | 'hard'
@@ -3238,6 +4380,19 @@
       var initialBestBeforeRun = appState.stats.bestScore;
       var runStarted = false;
       var runRecordedToHistory = false;
+
+      // Fever Mode ("QIZĞIN REJİM") & Earned Shockwave ("Şok Dalğası") runtime state
+      var feverEnergy = 0;
+      var feverMovesLeft = 0;
+      var feverActiveThisMove = false;
+      var shockwaveCharged = false;
+      var shockwaveWave = { active: false, age: 0, duration: 0.48, cy: 30, cutRow: 40 };
+
+      // Per-run Daily Quest counters & Game Over Confetti
+      var runCombo2Count = 0;
+      var runCombo3Count = 0;
+      var confettiParticles = [];
+      var confettiActiveTime = 0;
 
       var flashTimer = 0;
       var pendingClearInfo = null;
@@ -3287,6 +4442,19 @@
 
       var dragCanvasDirty = false;
 
+      // Optional ?debug overlay node (created ONLY when ?debug query param is present)
+      var debugOverlayEl = null;
+      if (DEBUG_OVERLAY_ENABLED) {
+        debugOverlayEl = document.createElement('div');
+        debugOverlayEl.id = 'dda-debug-overlay';
+        debugOverlayEl.setAttribute('aria-hidden', 'true');
+        debugOverlayEl.style.cssText =
+          'position:fixed;top:6px;left:6px;z-index:9500;pointer-events:none;' +
+          'background:rgba(5,9,16,0.86);border:1px solid rgba(18,194,233,0.45);' +
+          'color:#8ef4ff;padding:5px 8px;border-radius:8px;font:700 10px/1.35 monospace;white-space:pre;';
+        document.body.appendChild(debugOverlayEl);
+      }
+
       function getDangerRow() {
         return gameMode === 'hard' ? DANGER_ROW_HARD : DANGER_ROW_CLASSIC;
       }
@@ -3299,9 +4467,214 @@
         return appState.settings.fxQuality !== 'low';
       }
 
+      function isFeverScoringActive() {
+        return feverActiveThisMove || feverMovesLeft > 0;
+      }
+
       /* =====================================================================
-         8. UI SYNC: MENU, PROFILE, LEADERBOARD, SETTINGS & LEVEL HUD
+         8. UI SYNC: MENU, QUESTS, STREAK, THEMES, FEVER, SHOCKWAVE & HUD
       ===================================================================== */
+      function applySelectedTheme() {
+        ensureDailyRetentionState();
+        var th = getThemeDefById(appState.retention.selectedTheme);
+        if (th.id === 'night_neon') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', th.id);
+        }
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', th.themeColor);
+      }
+
+      function renderThemePicker() {
+        if (!dom.themeGrid) return;
+        ensureDailyRetentionState();
+        dom.themeGrid.innerHTML = '';
+        for (var i = 0; i < THEME_DEFS.length; i++) {
+          (function (th) {
+            var unlocked = th.isUnlocked(appState);
+            var isSelected = appState.retention.selectedTheme === th.id;
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'theme-card' + (unlocked ? '' : ' is-locked');
+            btn.setAttribute('role', 'radio');
+            btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            btn.setAttribute('aria-disabled', unlocked ? 'false' : 'true');
+            btn.setAttribute(
+              'aria-label',
+              th.name + (isSelected ? ' (seçilib)' : (unlocked ? ' (açıqdır)' : ' (kilidli: ' + th.reqText + ')'))
+            );
+
+            var top = document.createElement('div');
+            top.className = 'theme-card-top';
+
+            var sw = document.createElement('span');
+            sw.className = 'theme-swatches';
+            for (var s = 0; s < th.swatches.length; s++) {
+              var dot = document.createElement('span');
+              dot.style.background = th.swatches[s];
+              sw.appendChild(dot);
+            }
+
+            var pill = document.createElement('span');
+            pill.className = 'theme-status-pill';
+            pill.textContent = isSelected ? 'SEÇİLİB' : (unlocked ? 'AÇIQ' : 'KİLİDLİ');
+
+            top.appendChild(sw);
+            top.appendChild(pill);
+
+            var titleEl = document.createElement('span');
+            titleEl.className = 'theme-name';
+            titleEl.textContent = th.name;
+
+            var reqEl = document.createElement('span');
+            reqEl.className = 'theme-req';
+            reqEl.textContent = unlocked ? 'İstifadəyə hazırdır' : th.reqText;
+
+            btn.appendChild(top);
+            btn.appendChild(titleEl);
+            btn.appendChild(reqEl);
+
+            btn.addEventListener('click', function () {
+              if (!th.isUnlocked(appState)) {
+                playRejectSound();
+                triggerHaptic(22);
+                if (dom.nickSaveStatus) {
+                  dom.nickSaveStatus.textContent = '🔒 Açılma şərti: ' + th.reqText;
+                }
+                return;
+              }
+              playClickSound();
+              appState.retention.selectedTheme = th.id;
+              saveAppState();
+              applySelectedTheme();
+              renderThemePicker();
+              if (dom.nickSaveStatus) {
+                dom.nickSaveStatus.textContent = '✓ Mövzu tətbiq edildi: ' + th.name;
+              }
+            });
+
+            dom.themeGrid.appendChild(btn);
+          })(THEME_DEFS[i]);
+        }
+      }
+
+      function renderDailyQuestsAndStreakUI() {
+        ensureDailyRetentionState();
+        if (dom.menuStreakBadge) {
+          var sc = appState.retention.streakCount || 0;
+          dom.menuStreakBadge.textContent = '🔥 ' + sc.toLocaleString('az-AZ') + ' gün';
+        }
+        if (!dom.dailyQuestsList) return;
+        dom.dailyQuestsList.innerHTML = '';
+
+        var quests = appState.retention.quests || [];
+        for (var i = 0; i < quests.length; i++) {
+          var q = quests[i];
+          var li = document.createElement('li');
+          li.className = 'quest-row' + (q.done ? ' is-done' : '');
+
+          var left = document.createElement('div');
+          left.className = 'quest-left';
+
+          var chk = document.createElement('span');
+          chk.className = 'quest-check';
+          chk.setAttribute('aria-hidden', 'true');
+          chk.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg>';
+
+          var txt = document.createElement('span');
+          txt.className = 'quest-title-text';
+          txt.textContent = q.title;
+
+          left.appendChild(chk);
+          left.appendChild(txt);
+
+          var prog = document.createElement('span');
+          prog.className = 'quest-prog-tag';
+          prog.textContent = q.done
+            ? '✓ Tamam'
+            : (Math.min(q.target, q.progress).toLocaleString('az-AZ') + '/' + q.target.toLocaleString('az-AZ'));
+
+          li.appendChild(left);
+          li.appendChild(prog);
+          dom.dailyQuestsList.appendChild(li);
+        }
+      }
+
+      function updateDailyQuestMetric(metric, val) {
+        ensureDailyRetentionState();
+        var quests = appState.retention.quests || [];
+        var changed = false;
+        for (var i = 0; i < quests.length; i++) {
+          var q = quests[i];
+          if (q.metric !== metric || q.done) continue;
+          var nextVal = q.isMax
+            ? Math.min(q.target, Math.max(q.progress, val))
+            : Math.min(q.target, q.progress + val);
+          if (nextVal !== q.progress) {
+            q.progress = nextVal;
+            changed = true;
+          }
+          if (!q.done && q.progress >= q.target) {
+            q.done = true;
+            q.progress = q.target;
+            appState.retention.totalQuestsCompleted += 1;
+            changed = true;
+          }
+        }
+        if (changed) {
+          saveAppState();
+        }
+      }
+
+      function registerDailyPlayForStreak() {
+        ensureDailyRetentionState();
+        var today = getTodayCalendarYmd();
+        var prev = appState.retention.lastPlayedDate;
+        if (prev === today) {
+          if (appState.retention.streakCount < 1) {
+            appState.retention.streakCount = 1;
+          }
+        } else if (prev && calendarDaysDiff(prev, today) === 1) {
+          appState.retention.streakCount += 1;
+          appState.retention.lastPlayedDate = today;
+        } else {
+          appState.retention.streakCount = 1;
+          appState.retention.lastPlayedDate = today;
+        }
+      }
+
+      function syncFeverUI() {
+        if (!dom.feverStrip || !dom.feverProgress || !dom.feverStatus) return;
+        if (feverMovesLeft > 0 || feverActiveThisMove) {
+          var shown = Math.max(1, feverMovesLeft);
+          dom.feverStrip.classList.add('fever-active');
+          dom.boardFrame.classList.add('fever-active');
+          dom.feverStatus.textContent = '2× XAL • ' + shown + ' HƏMLƏ';
+          dom.feverProgress.value = Math.round((shown / 3) * 100);
+        } else {
+          dom.feverStrip.classList.remove('fever-active');
+          dom.boardFrame.classList.remove('fever-active');
+          var pct = Math.max(0, Math.min(100, Math.round(feverEnergy)));
+          dom.feverStatus.textContent = pct + '%';
+          dom.feverProgress.value = pct;
+        }
+      }
+
+      function syncShockwaveUI() {
+        if (!dom.shockwaveBtn) return;
+        if (shockwaveCharged) {
+          dom.shockwaveBtn.disabled = false;
+          dom.shockwaveBtn.classList.add('is-ready');
+          dom.shockwaveBtn.setAttribute('aria-label', 'Şok Dalğası hazır — üst qumu təmizlə');
+        } else {
+          dom.shockwaveBtn.disabled = true;
+          dom.shockwaveBtn.classList.remove('is-ready');
+          dom.shockwaveBtn.setAttribute('aria-label', 'Şok Dalğası (x3 kombo ilə dolur)');
+        }
+      }
+
       function applyFxBodyClass() {
         if (isHighFx()) {
           document.body.classList.remove('fx-low');
@@ -3350,6 +4723,9 @@
       }
 
       function syncMenuHeaderAndProfileUI() {
+        applySelectedTheme();
+        renderDailyQuestsAndStreakUI();
+
         var av = AVATARS[appState.profile.avatarId] || AVATARS[0];
         var best = appState.stats.bestScore;
         var rnk = getRankForScore(best);
@@ -3388,6 +4764,8 @@
           var isSel = parseInt(avOpts[i].getAttribute('data-avatar'), 10) === appState.profile.avatarId;
           avOpts[i].setAttribute('aria-checked', isSel ? 'true' : 'false');
         }
+
+        renderThemePicker();
       }
 
       function buildAvatarPicker() {
@@ -3606,7 +4984,7 @@
         if (stageRect.width < 20 || stageRect.height < 20) return;
 
         var availW = Math.max(170, stageRect.width - 4);
-        var availH = Math.max(220, stageRect.height - 4);
+        var availH = Math.max(200, stageRect.height - 4);
 
         var targetW = availW;
         var targetH = targetW * (H / W);
@@ -3644,11 +5022,14 @@
       window.addEventListener('resize', updateBoardMetrics);
 
       /* =====================================================================
-         10. SCORE, TRAY SPAWNING, FIT CHECKS & GAME LIFECYCLE
+         10. SCORE, ADAPTIVE TRAY SPAWNING, SHOCKWAVE & GAME LIFECYCLE
       ===================================================================== */
       function addScore(rawPoints) {
-        if (rawPoints <= 0) return;
+        if (rawPoints <= 0) return 0;
         var mult = gameMode === 'hard' ? 1.5 : 1.0;
+        if (isFeverScoringActive()) {
+          mult *= 2.0;
+        }
         var pts = Math.round(rawPoints * mult);
         score += pts;
 
@@ -3676,6 +5057,9 @@
           showLevelUpBanner(currentLevel);
         }
 
+        updateDailyQuestMetric('max_score', score);
+        updateDailyQuestMetric('max_level', currentLevel);
+
         syncHudLevelAndMode();
         if (dirty) {
           saveAppState();
@@ -3683,29 +5067,219 @@
         return pts;
       }
 
+      // Silent board & player habit analyzer for Hidden Adaptive Director
+      function analyzeBoardForDirector(numColors) {
+        var colorGrains = [0, 0, 0, 0, 0, 0];
+        var colHits = [
+          null,
+          new Uint16Array(MACRO_COLS),
+          new Uint16Array(MACRO_COLS),
+          new Uint16Array(MACRO_COLS),
+          new Uint16Array(MACRO_COLS),
+          new Uint16Array(MACRO_COLS)
+        ];
+
+        for (var y = 0; y < H; y++) {
+          var rowOff = y * W;
+          for (var x = 0; x < W; x++) {
+            var c = colorGrid[rowOff + x];
+            if (c >= 1 && c <= 5) {
+              colorGrains[c]++;
+              colHits[c][(x / GRAIN_SCALE) | 0]++;
+            }
+          }
+        }
+
+        var colSpan = [0, 0, 0, 0, 0, 0];
+        var bestClearColor = 1;
+        var bestSpanScore = -1;
+        var totalColored = 0;
+        for (var cc = 1; cc <= numColors; cc++) {
+          totalColored += colorGrains[cc];
+          var span = 0;
+          for (var mc = 0; mc < MACRO_COLS; mc++) {
+            if (colHits[cc][mc] >= 3) span++;
+          }
+          colSpan[cc] = span;
+          var spanRank = span * 10000 + colorGrains[cc];
+          if (spanRank > bestSpanScore) {
+            bestSpanScore = spanRank;
+            bestClearColor = cc;
+          }
+        }
+
+        var zd = ddaTelemetry.zoneDrops;
+        var zTotal = zd[0] + zd[1] + zd[2];
+        var overusedZone = -1;
+        if (zTotal >= 6) {
+          var maxZ = 0;
+          for (var z = 1; z < 3; z++) {
+            if (zd[z] > zd[maxZ]) maxZ = z;
+          }
+          if (zd[maxZ] / zTotal >= 0.42) overusedZone = maxZ;
+        }
+
+        var tension = computeDirectorTension(score);
+        var isWarmup = ddaRun.elapsedSec < 45;
+
+        // Soft ±15-25% weighted color probabilities
+        var colorWeights = [0, 1, 1, 1, 1, 1];
+        var avgGrains = totalColored / Math.max(1, numColors);
+        for (var k = 1; k <= numColors; k++) {
+          var w = 1.0;
+          var placed = ddaTelemetry.colorPlaced[k] || 0;
+          var cleared = ddaTelemetry.colorCleared[k] || 0;
+          var clearRatio = placed > 64 ? (cleared / placed) : 0.65;
+
+          if (isWarmup || tension < 0.36) {
+            if (colSpan[k] >= 4 || k === bestClearColor) w *= 1.20;
+            else if (colorGrains[k] === 0 && totalColored > 200) w *= 0.85;
+          } else if (tension >= 0.64) {
+            // Nudge toward colors piling up on the board without full horizontal span, or low clear-to-buildup ratio
+            if (colorGrains[k] > avgGrains * 1.08 && colSpan[k] <= 6) {
+              w *= 1.22;
+            } else if (clearRatio < 0.48) {
+              w *= 1.17;
+            } else if (colSpan[k] >= 8) {
+              w *= 0.82;
+            }
+          }
+          colorWeights[k] = w;
+        }
+
+        return {
+          tension: tension,
+          isWarmup: isWarmup,
+          overusedZone: overusedZone,
+          colorWeights: colorWeights,
+          colorGrains: colorGrains,
+          colSpan: colSpan,
+          bestClearColor: bestClearColor,
+          totalColored: totalColored
+        };
+      }
+
+      function pickWeightedColor(numColors, weights) {
+        var sum = 0;
+        for (var c = 1; c <= numColors; c++) sum += (weights[c] || 1);
+        var r = randFloat() * sum;
+        var acc = 0;
+        for (var k = 1; k <= numColors; k++) {
+          acc += (weights[k] || 1);
+          if (r <= acc) return k;
+        }
+        return 1 + randInt(numColors);
+      }
+
+      function pickClutchBridgeShape() {
+        var candidates = [];
+        for (var i = 0; i < SHAPES.length; i++) {
+          var sh = SHAPES[i];
+          if (sh.tier === 1 && sh.cols >= 2 && sh.rows <= 2 && sh.isSmooth) {
+            candidates.push(sh);
+          }
+        }
+        if (candidates.length === 0) return SHAPES[0];
+        // Prefer wider bridging shapes (1x4, 1x3, 2x2) that currently fit on board
+        candidates.sort(function (a, b) { return b.cols - a.cols; });
+        rebuildSAT();
+        var fitting = [];
+        for (var c = 0; c < candidates.length; c++) {
+          var dummy = { shape: candidates[c] };
+          if (doesPieceFitAnywhere(dummy)) fitting.push(candidates[c]);
+        }
+        var pool = fitting.length > 0 ? fitting : candidates;
+        return pool[randInt(Math.min(4, pool.length))];
+      }
+
       function spawnTrayBatch(isFirstBatch) {
-        var rules = getDifficultyRules(currentLevel, gameMode);
+        var baseColorCount = (gameMode === 'hard' || currentLevel >= 2) ? 5 : 4;
+        var dirCtx = analyzeBoardForDirector(baseColorCount);
+        var rules = getDifficultyRules(currentLevel, gameMode, dirCtx);
         var nc = rules.numColors;
-        var c1 = 1 + randInt(nc);
-        var c2 = 1 + randInt(nc);
-        var c3 = 1 + randInt(nc);
+
+        var c1 = pickWeightedColor(nc, dirCtx.colorWeights);
+        var c2 = pickWeightedColor(nc, dirCtx.colorWeights);
+        var c3 = pickWeightedColor(nc, dirCtx.colorWeights);
         if (c1 === c2 && c2 === c3) {
           c3 = (c1 % nc) + 1;
         }
         var batchColors = [c1, c2, c3];
 
+        // Clutch Save: when sand rises within 20-25% of danger line, ~28% chance (min 4-move cooldown)
+        var dangerRow = getDangerRow();
+        var playableRows = H - dangerRow;
+        var currTop = computeHighestSandRow();
+        var clutchZoneLimit = dangerRow + Math.round(playableRows * 0.24);
+        var clutchSlot = -1;
+        ddaRun.clutchActiveLastSpawn = false;
+
+        if (
+          !isFirstBatch &&
+          currTop < H &&
+          currTop > dangerRow &&
+          currTop <= clutchZoneLimit &&
+          dirCtx.totalColored > 120 &&
+          ddaRun.movesSinceClutch >= 4 &&
+          randFloat() < 0.28
+        ) {
+          clutchSlot = randInt(3);
+          batchColors[clutchSlot] = dirCtx.bestClearColor;
+          ddaRun.movesSinceClutch = 0;
+          ddaRun.clutchActiveLastSpawn = true;
+        }
+
         for (var i = 0; i < 3; i++) {
-          trayPieces[i] = createPieceInstance(batchColors[i], rules);
-          if (isFirstBatch && i === 1) {
-            while (trayPieces[i].shape.cols < 2) {
-              trayPieces[i] = createPieceInstance(batchColors[i], rules);
+          if (i === clutchSlot) {
+            var bridgeShape = pickClutchBridgeShape();
+            trayPieces[i] = createPieceInstance(batchColors[i], rules, bridgeShape, true);
+          } else {
+            trayPieces[i] = createPieceInstance(batchColors[i], rules);
+            if (isFirstBatch && i === 1) {
+              var guard = 0;
+              while (trayPieces[i].shape.cols < 2 && guard < 10) {
+                trayPieces[i] = createPieceInstance(batchColors[i], rules);
+                guard++;
+              }
             }
           }
-          var slotEl = dom.slots[i];
+        }
+
+        // Fairness Guarantee: every new 3-piece tray MUST contain at least 1 piece that currently fits on the board
+        rebuildSAT();
+        var anyFitsNow =
+          doesPieceFitAnywhere(trayPieces[0]) ||
+          doesPieceFitAnywhere(trayPieces[1]) ||
+          doesPieceFitAnywhere(trayPieces[2]);
+
+        if (!anyFitsNow) {
+          var rescueIdx = randInt(3);
+          for (var attempt = 0; attempt < 10 && !anyFitsNow; attempt++) {
+            var tryP = createPieceInstance(batchColors[rescueIdx], rules);
+            if (doesPieceFitAnywhere(tryP)) {
+              trayPieces[rescueIdx] = tryP;
+              anyFitsNow = true;
+            }
+          }
+          if (!anyFitsNow) {
+            for (var s = 0; s < SHAPES_BY_SIZE.length; s++) {
+              var shCandidate = SHAPES_BY_SIZE[s];
+              if (doesPieceFitAnywhere({ shape: shCandidate })) {
+                trayPieces[rescueIdx] = createPieceInstance(batchColors[rescueIdx], rules, shCandidate, false);
+                anyFitsNow = true;
+                break;
+              }
+            }
+          }
+        }
+
+        for (var sl = 0; sl < 3; sl++) {
+          var slotEl = dom.slots[sl];
           slotEl.classList.remove('empty', 'dragging', 'unfit', 'spawn-pop');
           void slotEl.offsetWidth;
           slotEl.classList.add('spawn-pop');
         }
+
         refreshTrayFitStates();
         renderAllTraySlots();
       }
@@ -3812,6 +5386,112 @@
         return H;
       }
 
+      // Celebratory Top-Layer Confetti Burst inside Game Over Dialog
+      function launchGameOverConfetti() {
+        if (!dom.goConfettiCanvas || !confettiCtx) return;
+        var rect = dom.gameoverDialog.getBoundingClientRect();
+        var cw = Math.max(300, Math.round((rect.width || 340) * dpr));
+        var ch = Math.max(340, Math.round((rect.height || 400) * dpr));
+        dom.goConfettiCanvas.width = cw;
+        dom.goConfettiCanvas.height = ch;
+
+        var colors = ['#ffb81c', '#ff4757', '#12c2e9', '#2ed573', '#c44dff', '#ffe680'];
+        var count = isHighFx() ? 68 : 28;
+        confettiParticles.length = 0;
+        for (var i = 0; i < count; i++) {
+          var angle = -Math.PI * 0.85 + randFloat() * Math.PI * 0.7;
+          var spd = (140 + randFloat() * 240) * dpr;
+          confettiParticles.push({
+            x: cw * (0.25 + randFloat() * 0.5),
+            y: ch * 0.24,
+            vx: Math.cos(angle) * spd + (randFloat() - 0.5) * 90 * dpr,
+            vy: Math.sin(angle) * spd - 40 * dpr,
+            w: (5 + randFloat() * 5) * dpr,
+            h: (3 + randFloat() * 4) * dpr,
+            rot: randFloat() * Math.PI * 2,
+            vrot: (randFloat() - 0.5) * 11,
+            color: colors[i % colors.length],
+            life: 1.5 + randFloat() * 0.9
+          });
+        }
+        confettiActiveTime = 2.5;
+      }
+
+      function clearGameOverConfetti() {
+        confettiParticles.length = 0;
+        confettiActiveTime = 0;
+        if (confettiCtx && dom.goConfettiCanvas) {
+          confettiCtx.clearRect(0, 0, dom.goConfettiCanvas.width, dom.goConfettiCanvas.height);
+        }
+      }
+
+      function updateAndRenderConfetti(dt) {
+        if (confettiActiveTime <= 0 || !confettiCtx || !dom.gameoverDialog.open) return;
+        confettiActiveTime = Math.max(0, confettiActiveTime - dt);
+        var cw = dom.goConfettiCanvas.width;
+        var ch = dom.goConfettiCanvas.height;
+        confettiCtx.clearRect(0, 0, cw, ch);
+
+        var alive = 0;
+        for (var i = 0; i < confettiParticles.length; i++) {
+          var cp = confettiParticles[i];
+          if (cp.life <= 0) continue;
+          cp.life -= dt;
+          cp.vy += 420 * dpr * dt;
+          cp.vx *= (1 - 0.9 * dt);
+          cp.x += cp.vx * dt;
+          cp.y += cp.vy * dt;
+          cp.rot += cp.vrot * dt;
+          if (cp.y > ch + 20) continue;
+          alive++;
+
+          confettiCtx.save();
+          confettiCtx.globalAlpha = Math.min(1, cp.life * 1.4);
+          confettiCtx.translate(cp.x, cp.y);
+          confettiCtx.rotate(cp.rot);
+          confettiCtx.fillStyle = cp.color;
+          confettiCtx.fillRect(-cp.w * 0.5, -cp.h * 0.5, cp.w, cp.h);
+          confettiCtx.restore();
+        }
+        if (alive === 0) confettiActiveTime = 0;
+      }
+
+      function getNextLeaderboardRivalAbove(currScore) {
+        var candidate = null;
+        for (var i = 0; i < LOCAL_RIVALS.length; i++) {
+          var rv = LOCAL_RIVALS[i];
+          if (rv.score > currScore) {
+            if (!candidate || rv.score < candidate.score) {
+              candidate = rv;
+            }
+          }
+        }
+        return candidate;
+      }
+
+      function computeGameOverHookLine(currScore, prevBest, isNewRecord) {
+        var nextRival = getNextLeaderboardRivalAbove(currScore);
+        if (isNewRecord) {
+          if (nextRival) {
+            var gapAfterRecord = nextRival.score - currScore;
+            return 'YENİ REKORD! Liderlikdə ' + nextRival.acc + ' keçməyə cəmi ' + gapAfterRecord.toLocaleString('az-AZ') + ' xal qaldı!';
+          }
+          return 'YENİ REKORD! Bütün liderlər cərgəsinin zirvəsindəsən!';
+        }
+
+        var hasPrevBest = prevBest > 0;
+        var diffToBest = prevBest > currScore ? (prevBest - currScore) : 1;
+        var diffToRival = nextRival ? (nextRival.score - currScore) : Infinity;
+
+        if (hasPrevBest && (!nextRival || diffToBest <= diffToRival || diffToBest <= Math.max(500, Math.round(prevBest * 0.28)))) {
+          return 'Rekordunu qırmağa cəmi ' + diffToBest.toLocaleString('az-AZ') + ' xal qaldı!';
+        }
+        if (nextRival) {
+          return 'Liderlikdə ' + nextRival.acc + ' keçməyə cəmi ' + diffToRival.toLocaleString('az-AZ') + ' xal qaldı!';
+        }
+        return 'Rekordunu qırmağa cəmi ' + Math.max(1, diffToBest).toLocaleString('az-AZ') + ' xal qaldı!';
+      }
+
       function triggerGameOver(reasonText) {
         if (phase === 'GAMEOVER') return;
         phase = 'GAMEOVER';
@@ -3823,6 +5503,28 @@
           dragState.active = false;
           dragCanvasDirty = true;
         }
+
+        // Silent DDA end-of-run streak tracking
+        if (runStarted) {
+          var isEarlyLoss = ddaRun.movesInRun <= 14 || (score < 1200 && ddaRun.elapsedSec < 55);
+          var isHighRun = score >= 6500 || (initialBestBeforeRun >= 3000 && score >= initialBestBeforeRun * 0.85);
+          if (isEarlyLoss) {
+            ddaTelemetry.earlyLossStreak += 1;
+            ddaTelemetry.highScoreStreak = 0;
+          } else if (isHighRun) {
+            ddaTelemetry.highScoreStreak += 1;
+            ddaTelemetry.earlyLossStreak = 0;
+          } else {
+            ddaTelemetry.earlyLossStreak = Math.max(0, ddaTelemetry.earlyLossStreak - 1);
+            ddaTelemetry.highScoreStreak = 0;
+          }
+          saveTelemetry(true);
+        }
+
+        feverEnergy = 0;
+        feverMovesLeft = 0;
+        feverActiveThisMove = false;
+        syncFeverUI();
 
         recordRunHistoryIfNeeded();
         syncMenuHeaderAndProfileUI();
@@ -3837,6 +5539,13 @@
         dom.goBestScore.textContent = appState.stats.bestScore.toLocaleString('az-AZ');
 
         var isNewRecord = score > 0 && score >= appState.stats.bestScore && score > initialBestBeforeRun;
+        var hookLine = computeGameOverHookLine(score, initialBestBeforeRun, isNewRecord);
+        if (dom.goHookText) dom.goHookText.textContent = hookLine;
+        if (dom.goHookBox) {
+          if (isNewRecord) dom.goHookBox.classList.add('is-record');
+          else dom.goHookBox.classList.remove('is-record');
+        }
+
         if (isNewRecord) {
           dom.goBadge.classList.add('visible');
         } else {
@@ -3844,11 +5553,15 @@
         }
 
         if (dom.srStatus) {
-          dom.srStatus.textContent = 'Oyun bitdi. ' + reasonText + ' Yekun xal: ' + score;
+          dom.srStatus.textContent = 'Oyun bitdi. ' + reasonText + ' ' + hookLine + ' Yekun xal: ' + score;
         }
 
+        clearGameOverConfetti();
         if (dom.gameoverDialog && !dom.gameoverDialog.open) {
           dom.gameoverDialog.showModal();
+        }
+        if (isNewRecord) {
+          launchGameOverConfetti();
         }
       }
 
@@ -3860,10 +5573,12 @@
           syncModeCardsUI();
         }
 
+        clearGameOverConfetti();
         if (dom.gameoverDialog.open) dom.gameoverDialog.close();
         if (dom.pauseDialog.open) dom.pauseDialog.close();
 
         recordRunHistoryIfNeeded();
+        ensureDailyRetentionState();
 
         activeView = 'GAME';
         dom.menuScreen.hidden = true;
@@ -3884,6 +5599,15 @@
         runRecordedToHistory = false;
         isPaused = false;
 
+        feverEnergy = 0;
+        feverMovesLeft = 0;
+        feverActiveThisMove = false;
+        shockwaveCharged = false;
+        shockwaveWave.active = false;
+        runCombo2Count = 0;
+        runCombo3Count = 0;
+        resetDdaForNewRun();
+
         dom.scoreVal.textContent = '0';
         dom.bestVal.textContent = appState.stats.bestScore.toLocaleString('az-AZ');
         dom.levelupToast.classList.remove('visible');
@@ -3895,12 +5619,14 @@
         clearedThisDrop = false;
         highestSandRow = H;
         shakeTime = 0;
-        dom.boardFrame.classList.remove('danger-alert');
+        dom.boardFrame.classList.remove('danger-alert', 'fever-active');
 
         dragState.active = false;
         returnAnim.active = false;
         dragCanvasDirty = true;
 
+        syncFeverUI();
+        syncShockwaveUI();
         syncHudLevelAndMode();
         updateBoardMetrics();
         spawnTrayBatch(true);
@@ -3908,6 +5634,7 @@
 
       function returnToMainMenu() {
         recordRunHistoryIfNeeded();
+        clearGameOverConfetti();
         if (dom.pauseDialog.open) dom.pauseDialog.close();
         if (dom.gameoverDialog.open) dom.gameoverDialog.close();
 
@@ -3924,8 +5651,87 @@
       }
 
       /* =====================================================================
-         11. PIECE SHATTER, LINE CLEAR EXECUTION & CASCADE COMBOS
+         11. PIECE SHATTER, SHOCKWAVE BLAST, FEVER & CASCADE COMBOS
       ===================================================================== */
+      function activateShockwaveBlast() {
+        if (!shockwaveCharged || activeView !== 'GAME' || phase !== 'IDLE' || isPaused) return;
+        var topRow = computeHighestSandRow();
+        if (topRow >= H) {
+          playRejectSound();
+          spawnFloatingText(W * 0.5, H * 0.5, 'TAXTADA QUM YOXDUR', '', '#97a6be', 0.92);
+          return;
+        }
+
+        ensureAudio();
+        shockwaveCharged = false;
+        syncShockwaveUI();
+
+        // Blast away the top ~18% of sand from the current sand crest downward
+        var blastHeight = Math.max(12, Math.round(H * 0.18));
+        var cutEndRow = Math.min(H, topRow + blastHeight);
+        var blastedGrains = 0;
+        var maxBurstParts = isHighFx() ? 120 : 44;
+
+        for (var y = topRow; y < cutEndRow; y++) {
+          var rowOff = y * W;
+          for (var x = 0; x < W; x++) {
+            var idx = rowOff + x;
+            var c = colorGrid[idx];
+            if (c === 0) continue;
+            var sh = shadeGrid[idx];
+            colorGrid[idx] = 0;
+            clearMask[idx] = 0;
+            blastedGrains++;
+
+            if (blastedGrains % Math.max(2, Math.floor((blastHeight * W * 0.45) / maxBurstParts)) === 0) {
+              var ang = -Math.PI * 0.12 - randFloat() * Math.PI * 0.76;
+              var spd = 28 + randFloat() * 62;
+              spawnParticle(
+                x + 0.5,
+                y + 0.5,
+                Math.cos(ang) * spd + (randFloat() - 0.5) * 28,
+                Math.sin(ang) * spd - 16,
+                0.38 + randFloat() * 0.34,
+                1.45 + randFloat() * 0.85,
+                c,
+                sh
+              );
+            }
+          }
+        }
+
+        satDirty = true;
+        shockwaveWave.active = true;
+        shockwaveWave.age = 0;
+        shockwaveWave.duration = 0.48;
+        shockwaveWave.cy = (topRow + cutEndRow) * 0.5;
+        shockwaveWave.cutRow = cutEndRow;
+
+        if (blastedGrains > 0) {
+          addScore(Math.max(60, Math.round(blastedGrains * 0.15)));
+        }
+
+        playShockwaveBlastSound();
+        triggerHaptic([26, 28, 48]);
+        triggerComboEdgeGlow('rgba(18, 194, 233, 0.72)');
+        if (isHighFx()) {
+          shakeTime = 0.24;
+          shakeIntensity = 6.2;
+        }
+
+        spawnFloatingText(
+          W * 0.5,
+          Math.max(18, topRow + 9),
+          'ŞOK DALĞASI!',
+          'Üst qat təmizləndi',
+          '#12c2e9',
+          1.18
+        );
+
+        clearedThisDrop = true;
+        phase = 'SETTLING';
+      }
+
       function placePieceOnBoard(slotIdx, piece, gx, gy) {
         if (!hintDismissed) {
           hintDismissed = true;
@@ -3935,17 +5741,41 @@
         if (!runStarted) {
           runStarted = true;
           appState.stats.gamesPlayed += 1;
+          registerDailyPlayForStreak();
           saveAppState();
         }
 
+        // Lock in whether this move runs under 2x Fever Mode
+        feverActiveThisMove = feverMovesLeft > 0;
+
         var shape = piece.shape;
         var gw = shape.grainW;
-        var dustPerBlock = isHighFx() ? 4 : 1;
+        var feverBoost = feverActiveThisMove ? 2 : 1;
+        var dustPerBlock = (isHighFx() ? 4 : 1) * feverBoost;
+
+        // Silent DDA move telemetry (move speed, color buildup, 3-zone horizontal drop distribution)
+        if (ddaRun.movesInRun > 0 && ddaRun.elapsedSec > ddaRun.lastMoveAtSec) {
+          var moveDelta = Math.max(0.25, Math.min(25, ddaRun.elapsedSec - ddaRun.lastMoveAtSec));
+          ddaTelemetry.avgMoveSec = ddaTelemetry.avgMoveSec * 0.82 + moveDelta * 0.18;
+        }
+        ddaRun.lastMoveAtSec = ddaRun.elapsedSec;
+        ddaRun.movesInRun += 1;
+        ddaRun.movesSinceClutch += 1;
+        ddaTelemetry.totalMoves += 1;
+
+        var centerGx = gx + shape.grainW * 0.5;
+        var zoneIdx = centerGx < (W / 3) ? 0 : (centerGx < ((2 * W) / 3) ? 1 : 2);
+        ddaTelemetry.zoneDrops[zoneIdx] += 1;
+
+        var grainsPerCell = GRAIN_SCALE * GRAIN_SCALE;
 
         for (var b = 0; b < shape.cells.length; b++) {
           var ox = shape.cells[b][0] * GRAIN_SCALE;
           var oy = shape.cells[b][1] * GRAIN_SCALE;
           var cellColor = piece.cellColors[b];
+          if (cellColor >= 1 && cellColor <= 5) {
+            ddaTelemetry.colorPlaced[cellColor] += grainsPerCell;
+          }
           for (var dy = 0; dy < GRAIN_SCALE; dy++) {
             for (var dx = 0; dx < GRAIN_SCALE; dx++) {
               var tx = gx + ox + dx;
@@ -3959,15 +5789,18 @@
             spawnParticle(
               gx + ox + randFloat() * GRAIN_SCALE,
               gy + oy + randFloat() * GRAIN_SCALE,
-              (randFloat() - 0.5) * 24,
-              -6 - randFloat() * 18,
-              0.22 + randFloat() * 0.16,
-              1.15,
-              cellColor,
+              (randFloat() - 0.5) * (feverActiveThisMove ? 34 : 24),
+              -6 - randFloat() * (feverActiveThisMove ? 26 : 18),
+              0.22 + randFloat() * 0.18,
+              feverActiveThisMove ? 1.35 : 1.15,
+              feverActiveThisMove && (p & 1) === 0 ? 1 : cellColor,
               randInt(SHADE_COUNT)
             );
           }
         }
+
+        saveTelemetry(false);
+        updateDailyQuestMetric('pieces_sum', 1);
 
         satDirty = true;
         trayPieces[slotIdx] = null;
@@ -3975,7 +5808,7 @@
         dom.slots[slotIdx].classList.add('empty');
         renderTraySlot(slotIdx);
 
-        // Balanced placement points (5 pts per block so high scores require actual line clears & combos)
+        // Balanced placement points (5 pts per block; 2x during Fever Mode)
         addScore(shape.cells.length * 5);
         playSandPourSound(shape.cells.length);
         triggerHaptic(10);
@@ -3987,7 +5820,9 @@
       function executeClearedSandBurst() {
         if (!pendingClearInfo) return;
 
-        var targetParticles = isHighFx() ? 115 : 42;
+        var feverNow = isFeverScoringActive();
+        var baseParticles = isHighFx() ? 115 : 42;
+        var targetParticles = feverNow ? Math.round(baseParticles * 1.45) : baseParticles;
         var strideSample = Math.max(2, Math.floor(pendingClearInfo.totalCount / targetParticles));
         var seen = 0;
 
@@ -3995,6 +5830,9 @@
           if (!clearMask[idx]) continue;
           var c = colorGrid[idx];
           var s = shadeGrid[idx];
+          if (c >= 1 && c <= 5) {
+            ddaTelemetry.colorCleared[c] += 1;
+          }
           colorGrid[idx] = 0;
           clearMask[idx] = 0;
           seen++;
@@ -4003,30 +5841,68 @@
             var gy = (idx / W) | 0;
             var gx = idx - gy * W;
             var angle = -Math.PI * 0.15 - randFloat() * Math.PI * 0.7;
-            var speed = 22 + randFloat() * 56;
+            var speed = (22 + randFloat() * 56) * (feverNow ? 1.24 : 1.0);
+            var sparkColor = (feverNow && (seen % 3 === 0)) ? 1 : c;
             spawnParticle(
               gx + 0.5,
               gy + 0.5,
-              Math.cos(angle) * speed + (randFloat() - 0.5) * 26,
-              Math.sin(angle) * speed - 12,
-              0.36 + randFloat() * 0.34,
-              c === COLOR_STONE ? (1.7 + randFloat() * 0.9) : (1.35 + randFloat() * 0.8),
-              c,
+              Math.cos(angle) * speed + (randFloat() - 0.5) * 28,
+              Math.sin(angle) * speed - (feverNow ? 18 : 12),
+              0.38 + randFloat() * (feverNow ? 0.42 : 0.34),
+              c === COLOR_STONE ? (1.7 + randFloat() * 0.9) : ((feverNow ? 1.55 : 1.35) + randFloat() * 0.85),
+              sparkColor,
               s
             );
           }
         }
 
         satDirty = true;
+        saveTelemetry(false);
 
-        // Track persistent line & combo stats
+        // Track persistent line & combo stats + Daily Quests
         appState.stats.linesCleared += pendingClearInfo.bands;
         if (comboChain > appState.stats.maxCombo) {
           appState.stats.maxCombo = comboChain;
         }
         saveAppState();
 
-        // Tightened, skill-rewarding clear score curve
+        updateDailyQuestMetric('lines_sum', pendingClearInfo.bands);
+        if (comboChain === 2) {
+          runCombo2Count += 1;
+          updateDailyQuestMetric('run_combo2', runCombo2Count);
+        } else if (comboChain >= 3) {
+          if (comboChain === 3) {
+            runCombo3Count += 1;
+            updateDailyQuestMetric('run_combo3', runCombo3Count);
+          }
+        }
+
+        // Charge Earned Shockwave ("Şok Dalğası") ONLY on x3+ combo (max 1 stored charge)
+        var justChargedShockwave = false;
+        if (comboChain >= 3 && !shockwaveCharged) {
+          shockwaveCharged = true;
+          justChargedShockwave = true;
+          syncShockwaveUI();
+          playShockwaveChargeSound();
+        }
+
+        // Fever Mode ("QIZĞIN REJİM") energy fill & activation
+        var justActivatedFever = false;
+        if (!feverActiveThisMove && feverMovesLeft === 0) {
+          var gain = 34 + (comboChain - 1) * 24 + (pendingClearInfo.bands - 1) * 15;
+          feverEnergy = Math.min(100, feverEnergy + gain);
+          if (feverEnergy >= 100) {
+            feverEnergy = 100;
+            feverMovesLeft = 3;
+            justActivatedFever = true;
+            updateDailyQuestMetric('fever_act', 1);
+            playFeverActivateSound();
+            triggerHaptic([20, 30, 45]);
+          }
+          syncFeverUI();
+        }
+
+        // Tightened, skill-rewarding clear score curve (2x applied inside addScore when Fever active)
         var basePts = Math.max(90, Math.round((pendingClearInfo.coloredCount * 0.38) / 10) * 10);
         var stoneBonus = pendingClearInfo.stoneCount > 0 ? Math.round((pendingClearInfo.stoneCount * 0.55) / 5) * 5 : 0;
         var multiBandBonus = pendingClearInfo.bands > 1 ? (pendingClearInfo.bands - 1) * 120 : 0;
@@ -4035,25 +5911,25 @@
 
         var colObj = PALETTE[pendingClearInfo.colorId] || PALETTE[1];
         var headline = '+' + finalEarned.toLocaleString('az-AZ');
-        var subline = pendingClearInfo.stoneCount > 0 ? 'DAŞ QIRILDI!' : '';
-        var popScale = 1;
+        var subline = pendingClearInfo.stoneCount > 0 ? 'DAŞ QIRILDI!' : (feverNow ? 'QIZĞIN 2×!' : '');
+        var popScale = feverNow ? 1.12 : 1;
 
         if (comboChain >= 4) {
           headline = 'ƏFSANƏVİ ×' + comboChain + '!';
-          subline = '+' + finalEarned.toLocaleString('az-AZ');
-          popScale = 1.28;
+          subline = '+' + finalEarned.toLocaleString('az-AZ') + (justChargedShockwave ? ' • ⚡ ŞOK HAZIR!' : '');
+          popScale = 1.3;
         } else if (comboChain === 3) {
           headline = 'KOMBO ×3!';
-          subline = '+' + finalEarned.toLocaleString('az-AZ');
-          popScale = 1.2;
+          subline = '+' + finalEarned.toLocaleString('az-AZ') + (justChargedShockwave ? ' • ⚡ ŞOK HAZIR!' : '');
+          popScale = 1.22;
         } else if (comboChain === 2) {
           headline = 'KOMBO ×2!';
-          subline = '+' + finalEarned.toLocaleString('az-AZ');
-          popScale = 1.12;
+          subline = '+' + finalEarned.toLocaleString('az-AZ') + (feverNow ? ' (2×)' : '');
+          popScale = 1.14;
         } else if (pendingClearInfo.bands > 1) {
           headline = 'İKİLİ XƏTT!';
           subline = '+' + finalEarned.toLocaleString('az-AZ');
-          popScale = 1.12;
+          popScale = 1.14;
         }
 
         spawnFloatingText(
@@ -4061,16 +5937,27 @@
           pendingClearInfo.centerY,
           headline,
           subline,
-          comboChain >= 2 ? '#ffb81c' : colObj.hex,
+          (comboChain >= 2 || feverNow) ? '#ffb81c' : colObj.hex,
           popScale
         );
 
-        triggerComboEdgeGlow(comboChain >= 2 ? 'rgba(255, 184, 28, 0.58)' : colObj.glow);
+        if (justActivatedFever) {
+          spawnFloatingText(
+            W * 0.5,
+            Math.max(22, pendingClearInfo.centerY - 18),
+            'QIZĞIN REJİM!',
+            'Növbəti 3 həmlə 2× XAL',
+            '#ffd166',
+            1.22
+          );
+        }
+
+        triggerComboEdgeGlow((comboChain >= 2 || feverNow) ? 'rgba(255, 184, 28, 0.64)' : colObj.glow);
         triggerHaptic(comboChain >= 2 ? [18, 25, 32] : 22);
 
         if (isHighFx()) {
-          shakeTime = Math.min(0.24, 0.09 + comboChain * 0.035);
-          shakeIntensity = Math.min(7, 2 + comboChain * 1.25);
+          shakeTime = Math.min(0.26, 0.09 + comboChain * 0.035 + (feverNow ? 0.04 : 0));
+          shakeIntensity = Math.min(7.5, 2 + comboChain * 1.25 + (feverNow ? 1 : 0));
         }
 
         pendingClearInfo = null;
@@ -4082,12 +5969,40 @@
           comboChain = 0;
         }
 
-        if (isTrayEmpty()) {
-          spawnTrayBatch(false);
+        // Advance Fever Mode move counter OR apply slight energy decay on non-clearing drops
+        if (feverActiveThisMove) {
+          feverMovesLeft = Math.max(0, feverMovesLeft - 1);
+          feverActiveThisMove = false;
+          if (feverMovesLeft === 0) {
+            feverEnergy = 0;
+          }
+          syncFeverUI();
+        } else if (feverMovesLeft === 0 && !clearedThisDrop && feverEnergy > 0) {
+          feverEnergy = Math.max(0, feverEnergy - 9);
+          syncFeverUI();
         }
 
         var dangerRow = getDangerRow();
         highestSandRow = computeHighestSandRow();
+
+        // Silent DDA danger-line approach tracking (hysteresis so each approach counts once)
+        var playableH = H - dangerRow;
+        var approachThresh = dangerRow + Math.round(playableH * 0.25);
+        var clearThresh = dangerRow + Math.round(playableH * 0.36);
+        if (highestSandRow < H && highestSandRow <= approachThresh) {
+          if (!ddaRun.inDangerApproach) {
+            ddaRun.inDangerApproach = true;
+            ddaTelemetry.dangerApproaches += 1;
+            saveTelemetry(false);
+          }
+        } else if (highestSandRow > clearThresh) {
+          ddaRun.inDangerApproach = false;
+        }
+
+        if (isTrayEmpty()) {
+          spawnTrayBatch(false);
+        }
+
         if (highestSandRow <= dangerRow + 16) {
           dom.boardFrame.classList.add('danger-alert');
         } else {
@@ -4264,7 +6179,7 @@
         if (e.target && !e.target.closest('input')) e.preventDefault();
       });
       document.addEventListener('touchmove', function (e) {
-        if (e.target && e.target.closest('dialog')) return;
+        if (e.target && (e.target.closest('dialog') || e.target.closest('#menu-screen'))) return;
         e.preventDefault();
       }, { passive: false });
 
@@ -4410,7 +6325,13 @@
         });
       }
 
-      // HUD Sound & Pause buttons
+      // HUD Shockwave, Sound & Pause buttons
+      if (dom.shockwaveBtn) {
+        dom.shockwaveBtn.addEventListener('click', function () {
+          activateShockwaveBlast();
+        });
+      }
+
       dom.soundBtn.addEventListener('click', function () {
         appState.settings.sound = !appState.settings.sound;
         saveAppState();
@@ -4584,13 +6505,24 @@
           boardCtx.translate(sx, sy);
         }
 
-        // 1. Deep Atmospheric Board Well Background
+        // 1. Deep Atmospheric Theme-Aware Board Well Background
+        var activeTh = getThemeDefById(appState.retention.selectedTheme);
         var bgGrad = boardCtx.createLinearGradient(0, 0, 0, ch);
-        bgGrad.addColorStop(0, '#0c1320');
-        bgGrad.addColorStop(0.5, '#090f19');
-        bgGrad.addColorStop(1, '#070b13');
+        bgGrad.addColorStop(0, activeTh.boardGrad[0]);
+        bgGrad.addColorStop(0.5, activeTh.boardGrad[1]);
+        bgGrad.addColorStop(1, activeTh.boardGrad[2]);
         boardCtx.fillStyle = bgGrad;
         boardCtx.fillRect(0, 0, cw, ch);
+
+        if (isFeverScoringActive()) {
+          var fevPulse = 0.05 + 0.03 * Math.sin(nowSec * 6.5);
+          var fevGrad = boardCtx.createLinearGradient(0, 0, 0, ch);
+          fevGrad.addColorStop(0, 'rgba(255, 196, 46, ' + fevPulse.toFixed(3) + ')');
+          fevGrad.addColorStop(0.5, 'rgba(255, 184, 28, 0.015)');
+          fevGrad.addColorStop(1, 'rgba(255, 140, 20, ' + fevPulse.toFixed(3) + ')');
+          boardCtx.fillStyle = fevGrad;
+          boardCtx.fillRect(0, 0, cw, ch);
+        }
 
         // Subtle edge ruler ticks
         boardCtx.fillStyle = 'rgba(255, 255, 255, 0.05)';
@@ -4690,6 +6622,35 @@
         }
         boardCtx.drawImage(sandBufferCanvas, 0, 0, cw, ch);
         boardCtx.restore();
+
+        // 3B. Earned Shockwave ("Şok Dalğası") Sonic Ring & Sweep Effect
+        if (shockwaveWave.active) {
+          var swProg = Math.min(1, shockwaveWave.age / shockwaveWave.duration);
+          var swAlpha = Math.max(0, 1 - swProg);
+          var swCenterY = shockwaveWave.cy * scaleY;
+          var swCutY = shockwaveWave.cutRow * scaleY;
+          var swRadius = (12 + swProg * (W * 0.88)) * scaleX;
+
+          boardCtx.save();
+          boardCtx.globalAlpha = swAlpha * 0.85;
+          var sweepGrad = boardCtx.createLinearGradient(0, Math.max(0, swCenterY - 26 * dpr), 0, swCutY + 12 * dpr);
+          sweepGrad.addColorStop(0, 'rgba(18, 194, 233, 0.0)');
+          sweepGrad.addColorStop(0.55, 'rgba(110, 238, 255, 0.36)');
+          sweepGrad.addColorStop(1, 'rgba(255, 184, 28, 0.0)');
+          boardCtx.fillStyle = sweepGrad;
+          boardCtx.fillRect(0, Math.max(0, swCenterY - 26 * dpr), cw, 40 * dpr);
+
+          boardCtx.strokeStyle = 'rgba(142, 244, 255, ' + (swAlpha * 0.95).toFixed(3) + ')';
+          boardCtx.lineWidth = Math.max(2, (4.2 - swProg * 2.8) * dpr);
+          if (highFx) {
+            boardCtx.shadowColor = '#12c2e9';
+            boardCtx.shadowBlur = 16 * dpr;
+          }
+          boardCtx.beginPath();
+          boardCtx.ellipse(cw * 0.5, swCenterY, swRadius, swRadius * 0.42, 0, 0, Math.PI * 2);
+          boardCtx.stroke();
+          boardCtx.restore();
+        }
 
         // 4. Ghost Drop Contour on Board
         if (dragState.active && dragState.overBoard && dragState.piece) {
@@ -4863,15 +6824,39 @@
       var physicsAccumulator = 0;
       var STEP_DT = 1 / PHYSICS_STEP_HZ;
       var tabHidden = false;
+      var debugAccumSec = 0;
 
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) {
           tabHidden = true;
+          saveTelemetry(true);
         } else {
           tabHidden = false;
           lastFrameTime = performance.now();
         }
       });
+
+      window.addEventListener('pagehide', function () {
+        saveTelemetry(true);
+      });
+
+      function updateDebugOverlayIfEnabled() {
+        if (!DEBUG_OVERLAY_ENABLED || !debugOverlayEl) return;
+        computeDirectorTension(score);
+        var zd = ddaTelemetry.zoneDrops;
+        var zSum = Math.max(1, zd[0] + zd[1] + zd[2]);
+        var lp = Math.round((zd[0] / zSum) * 100);
+        var cp = Math.round((zd[1] / zSum) * 100);
+        var rp = Math.round((zd[2] / zSum) * 100);
+        debugOverlayEl.textContent =
+          'DDA [' + ddaRun.waveStage + '] T=' + ddaRun.tension.toFixed(2) +
+          ' | t=' + ddaRun.elapsedSec.toFixed(0) + 's/' + ddaRun.cycleSec.toFixed(0) + 's\n' +
+          'spd=' + ddaTelemetry.avgMoveSec.toFixed(2) + 's/p' +
+          ' | loss=' + ddaTelemetry.earlyLossStreak + ' hi=' + ddaTelemetry.highScoreStreak + '\n' +
+          'zones=' + lp + '/' + cp + '/' + rp + '%' +
+          ' | dng=' + ddaTelemetry.dangerApproaches +
+          ' | clCD=' + ddaRun.movesSinceClutch + (ddaRun.clutchActiveLastSpawn ? '*' : '');
+      }
 
       function updateSimulation(dt) {
         if (activeView !== 'GAME') return;
@@ -4901,6 +6886,18 @@
         }
 
         if (isPaused) return;
+
+        if (phase !== 'GAMEOVER') {
+          ddaRun.elapsedSec += dt;
+          computeDirectorTension(score);
+        }
+
+        if (shockwaveWave.active) {
+          shockwaveWave.age += dt;
+          if (shockwaveWave.age >= shockwaveWave.duration) {
+            shockwaveWave.active = false;
+          }
+        }
 
         if (shakeTime > 0) {
           shakeTime = Math.max(0, shakeTime - dt);
@@ -4957,7 +6954,7 @@
               pendingClearInfo = clearHit;
               flashTimer = FLASH_DURATION;
               phase = 'CLEARING';
-              playComboClearSound(comboChain);
+              playComboClearSound(comboChain, isFeverScoringActive());
             } else {
               onAllSandAndClearsFinished();
             }
@@ -4972,6 +6969,21 @@
         var dt = Math.min(0.05, Math.max(0, (nowMs - lastFrameTime) / 1000));
         lastFrameTime = nowMs;
 
+        ddaTelemetry.totalSessionSec += dt;
+        saveTelemetry(false);
+
+        if (DEBUG_OVERLAY_ENABLED) {
+          debugAccumSec += dt;
+          if (debugAccumSec >= 0.22) {
+            debugAccumSec = 0;
+            updateDebugOverlayIfEnabled();
+          }
+        }
+
+        if (confettiActiveTime > 0) {
+          updateAndRenderConfetti(dt);
+        }
+
         if (activeView === 'GAME') {
           updateSimulation(dt);
           renderBoard(nowMs * 0.001);
@@ -4982,10 +6994,14 @@
       /* =====================================================================
          16. BOOTSTRAP INITIALIZATION
       ===================================================================== */
+      applySelectedTheme();
       buildAvatarPicker();
       syncSettingsControlsUI();
       syncModeCardsUI();
       syncMenuHeaderAndProfileUI();
+      syncFeverUI();
+      syncShockwaveUI();
+      if (DEBUG_OVERLAY_ENABLED) updateDebugOverlayIfEnabled();
       updateBoardMetrics();
       requestAnimationFrame(frameLoop);
     })();
